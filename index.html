@@ -381,35 +381,54 @@ html[data-theme-wave] .grad,html[data-theme-wave] .xt-tab{animation-play-state:p
 /* toolbox: one moving row per category on an isometric-floor background */
 .tk-stage{--ck-bg:#17171a;--ck-bg-h:#1d1d20;--ck-bd:rgba(255,255,255,.1);--ck-sh:inset 0 1px 0 rgba(255,255,255,.05);position:relative;overflow:hidden;border:1px solid var(--border);border-radius:20px;background:var(--card);color:var(--fg)}
 :root[data-theme="light"] .tk-stage{--ck-bg:#f7f7f8;--ck-bg-h:#fff;--ck-bd:rgba(10,10,10,.09);--ck-sh:inset 0 1px 0 rgba(255,255,255,.6)}
-.tk-bg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;color:var(--fg);-webkit-mask-image:radial-gradient(75% 85% at 65% 75%,#000,transparent);mask-image:radial-gradient(75% 85% at 65% 75%,#000,transparent)}
-/* ---- toolbox: one card per field, each with its own skills ---- */
+/* ---- toolbox: a lead card and two more, each with tech tiles. Same look as the project cards (20px corners, hairline border, soft corner glow) ---- */
 #tech-stack .tb-title{margin-bottom:14px}
 #tech-stack .sec-more{margin-bottom:14px}
-.sk-lead{max-width:36rem;margin:0 auto 22px;text-align:center;font-size:1.0625rem;line-height:1.6;color:var(--muted)}
-.sk{position:relative;padding:22px}
-.sk-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.sk-card{position:relative;display:flex;flex-direction:column;gap:14px;padding:26px 24px 22px;border:1px solid var(--ck-bd);border-radius:16px;background:color-mix(in srgb,var(--ck-bg) 78%,transparent);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:border-color .3s,transform .4s var(--ease),background-color .3s}
-@media (hover:hover){.sk-card:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--fg) 24%,transparent);background:var(--ck-bg-h)}}
-.sk-card.is-lead{border-color:color-mix(in srgb,var(--fg) 34%,transparent);box-shadow:0 18px 40px -28px rgba(0,0,0,.55)}
-.sk-top{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px}
-.sk-ic{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--fg);color:var(--bg)}
-.sk-tags{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
-.sk-tag{padding:4px 10px;border:1px solid color-mix(in srgb,var(--fg) 22%,transparent);border-radius:9999px;font:600 10.5px/1.2 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-.sk-tag.lead{background:var(--fg);border-color:var(--fg);color:var(--bg)}
-.sk-card h3{margin:4px 0 0;font-family:"Instrument Serif","Instrument Serif Fallback",Georgia,serif;font-size:clamp(2rem,3.4vw,2.5rem);line-height:1.05;font-weight:400;color:var(--head)}
-.sk-line{margin:0;font-size:.9688rem;line-height:1.6;color:var(--muted)}
-.sk-chips{display:flex;flex-wrap:wrap;gap:7px;margin:4px 0 6px;padding:0;list-style:none}
-.sk-chip{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 13px 0 11px;border:1px solid var(--ck-bd);border-radius:7px;background:var(--ck-bg);font-size:.9rem;font-weight:500;color:var(--fg)}
-.sk-chip img{flex:none;width:16px;height:16px;display:block}
-:root:not([data-theme="light"]) .sk-chip .ic-inv{filter:invert(.88) hue-rotate(180deg)}
-:root:not([data-theme="light"]) .sk-chip .ic-lift{filter:brightness(1.45) saturate(1.1)}
-.sk-go{display:inline-flex;align-items:center;gap:7px;margin-top:auto;padding-top:14px;border-top:1px solid var(--ck-bd);font-size:.9rem;font-weight:500;color:var(--fg);text-decoration:none}
+.sk-lead{max-width:36rem;margin:0 auto 26px;text-align:center;font-size:1.0625rem;line-height:1.6;color:var(--muted)}
+#tk.tk-stage{overflow:visible;border:0;border-radius:0;background:none}
+.sk{padding:0}
+.sk-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.sk-card{--ac:255,128,0;position:relative;overflow:hidden;display:flex;flex-direction:column;gap:26px;padding:34px;border:1px solid var(--border);border-radius:20px;background:var(--card);box-shadow:var(--card-sh);transition:border-color .3s,transform .5s var(--ease),opacity .7s var(--ease)}
+.sk-card[data-f="data-engineering"]{--ac:59,130,246}
+.sk-card[data-f="agentic-ai"]{--ac:255,0,153}
+.sk-card::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(110% 80% at 100% 0%,rgba(var(--ac),.14),transparent 55%),linear-gradient(135deg,var(--tint),transparent 45%)}
+.sk-card>*{position:relative}
+@media (hover:hover){.sk-card:hover{border-color:color-mix(in srgb,var(--fg) 26%,var(--border))}}
+.sk-card.is-lead{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-areas:"info tiles" "go tiles";gap:28px 48px;align-items:start}
+.sk-card.is-lead .sk-info{grid-area:info}.sk-card.is-lead .sk-tiles{grid-area:tiles;align-self:stretch;grid-auto-rows:1fr}.sk-card.is-lead .sk-go{grid-area:go;align-self:end;justify-self:start}
+.sk-n{margin-left:auto;font:500 12px/1 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.14em;color:var(--muted)}
+.sk-info{display:flex;flex-direction:column;gap:14px}
+.sk-top{display:flex;align-items:center;flex-wrap:wrap;gap:10px 14px;margin-bottom:8px}
+.sk-ic{display:grid;place-items:center;width:48px;height:48px;border:1px solid rgba(var(--ac),.35);border-radius:14px;background:rgba(var(--ac),.14);color:rgb(var(--ac))}
+.sk-top .pill{max-width:none}
+.sk-top .pill.lead{border-color:rgba(var(--ac),.5);background:rgba(var(--ac),.12);color:var(--fg)}
+.sk-card h3{margin:0;font-family:"Instrument Serif","Instrument Serif Fallback",Georgia,serif;font-size:clamp(2.2rem,4vw,3rem);line-height:1.04;font-weight:400;color:var(--head)}
+.sk-card:not(.is-lead) h3{font-size:clamp(2rem,3.4vw,2.5rem)}
+.sk-line{margin:0;max-width:26rem;font-size:1rem;line-height:1.65;color:var(--muted)}
+.sk-tiles{display:grid;grid-template-columns:repeat(var(--cols,4),minmax(0,1fr));gap:10px;margin:0;padding:0;list-style:none}
+.sk-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:11px;min-height:96px;padding:16px 8px 14px;border:1px solid var(--border);border-radius:14px;background:color-mix(in srgb,var(--fg) 3.5%,transparent);text-align:center;transition:transform .4s var(--ease),border-color .25s,background-color .25s,box-shadow .3s}
+@media (hover:hover){.sk-tile:hover{transform:translateY(-3px);border-color:rgba(var(--ac),.55);background:rgba(var(--ac),.08);box-shadow:0 16px 28px -18px rgba(var(--ac),.7)}}
+.sk-tile .ti{display:grid;place-items:center;width:34px;height:34px;color:rgb(var(--ac))}
+.sk-tile .ti svg{width:30px;height:30px}
+.sk-tile img{display:block;width:32px;height:32px}
+:root:not([data-theme="light"]) .sk-tile .ic-inv{filter:invert(.88) hue-rotate(180deg)}
+:root:not([data-theme="light"]) .sk-tile .ic-lift{filter:brightness(1.45) saturate(1.1)}
+.sk-tile span{font-size:.8125rem;font-weight:500;line-height:1.25;overflow-wrap:anywhere}
+.sk-go{align-self:flex-start}
 .sk-go svg{transition:transform .3s var(--ease)}.sk-go:hover svg{transform:translateX(3px)}
-.tk-stage.sk-live .sk{transition:opacity .7s var(--ease),transform .7s var(--ease)}
-.tk-stage.sk-live:not(.is-in) .sk{opacity:0;transform:translateY(14px)}
-@media (max-width:900px){.sk-grid{grid-template-columns:1fr}.sk-card{padding:22px 20px 18px}}
-@media (max-width:760px){.sk{padding:14px}}
-@media (prefers-reduced-motion:reduce){.sk-card,.tk-stage.sk-live .sk{transition:none}}
+.tk-stage.sk-live:not(.is-in) .sk-card{opacity:0;transform:translateY(18px)}
+.tk-stage.sk-live .sk-card{transition-delay:calc(var(--i,0)*110ms),calc(var(--i,0)*110ms),calc(var(--i,0)*110ms)}
+@media (max-width:900px){
+  .sk-grid{grid-template-columns:1fr}
+  .sk-card.is-lead{display:flex;align-items:stretch;gap:26px}
+  .sk-card.is-lead .sk-go,.sk-go{align-self:flex-start}.sk-card.is-lead .sk-tiles{align-self:auto}
+}
+@media (max-width:560px){
+  .sk-card{padding:24px 20px;gap:22px}
+  .sk-tiles{grid-template-columns:repeat(var(--mc,3),minmax(0,1fr));gap:8px}
+  .sk-tile{min-height:88px;padding:13px 6px 11px}
+}
+@media (prefers-reduced-motion:reduce){.sk-card,.sk-tile{transition:none!important}.tk-stage.sk-live:not(.is-in) .sk-card{opacity:1;transform:none}}
 html,body{overflow-x:clip}   /* the full-width fade below is 100vw, which counts the scrollbar and would otherwise scroll sideways */
 /* certificates: clickable card, big viewer with a View PDF button */
 .ct-open{display:block;width:100%;padding:0;border:0;border-radius:11px;background:none;color:inherit;text-align:inherit}
@@ -680,8 +699,7 @@ button:disabled,[aria-disabled="true"]{cursor:var(--cur-not-allowed)}
   <p class="sk-lead" id="skLead">Three areas I work in, and the tools I use in each.</p>
   <div class="sec-more"><a class="sec-link" href="about.html#strengths">More about my skills <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
   <div class="tk-stage" id="tk">
-    <svg class="tk-bg" aria-hidden="true" preserveAspectRatio="xMidYMid slice" viewBox="0 0 500 288"><defs><pattern id="tk-floor" width="36" height="18" patternUnits="userSpaceOnUse"><path d="M0 9 L18 0 L36 9 M0 9 L18 18 L36 9" fill="none" stroke="currentColor" stroke-opacity="0.06" stroke-width="0.6"/></pattern></defs><rect width="100%" height="100%" fill="url(#tk-floor)"/><path d="M-20 250 L520 -20 M120 300 L520 100" fill="none" stroke="currentColor" stroke-dasharray="3 4" stroke-opacity="0.14" stroke-width="0.7"/></svg>
-    <div class="sk" id="sk"></div>
+        <div class="sk" id="sk"></div>
     <noscript><p class="sk-lead" style="padding:28px 20px">Python, SQL, Power BI, Excel, Pandas, scikit-learn, Docker, Airflow, Spark, GCP, RAG and more. Turn on JavaScript to see how each skill is used.</p></noscript>
   </div>
 </section>
@@ -1087,36 +1105,55 @@ function switchTheme(src){
 }
 themeBtn.addEventListener('click',()=>switchTheme(themeBtn));
 
-  /* toolbox: one card per field (assets/data/skills.json). The project count and link come from projects.json. */
+  /* toolbox: a lead card and two more, one per field (assets/data/skills.json). The project count and link come from projects.json. */
   (function(){
     const stage=document.getElementById('tk'),root=document.getElementById('sk');if(!root)return;
     const E=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
     const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const svg=p=>`<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+    const svg=(p,w)=>`<svg width="${w||24}" height="${w||24}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
     const FI={analytics:'<path d="M3 3v18h18"/><rect x="7" y="12" width="3" height="6" rx=".5"/><rect x="12" y="8" width="3" height="10" rx=".5"/><rect x="17" y="5" width="3" height="13" rx=".5"/>',
       'data-engineering':'<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/>',
       'agentic-ai':'<rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 8V5"/><circle cx="12" cy="4" r="1"/><path d="M9 13h.01M15 13h.01M9.5 16.5h5"/>'};
+    /* brand icons that ship with the site (assets/icons/tech) */
     const ICONS={python:'python',pytorch:'pytorch',tensorflow:'tensorflow',pandas:'pandas',numpy:'numpy',jupyter:'jupyter',opencv:'opencv','c++':'cplusplus',fastapi:'fastapi',bash:'bash',linux:'linux',ubuntu:'ubuntu',git:'git',gcp:'googlecloud',docker:'docker',kubernetes:'kubernetes',spark:'spark',postgresql:'postgresql',pgvector:'postgresql'};
     const ICLS={pandas:'ic-inv',numpy:'ic-inv',bash:'ic-inv',linux:'ic-inv',cplusplus:'ic-lift',kubernetes:'ic-lift',postgresql:'ic-lift'};
+    /* line icons for the rest, drawn to match (colored with the card's accent) */
+    const GL={sql:'<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6"/><path d="M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/>',
+      excel:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v16"/>',
+      'power bi':'<rect x="4" y="12" width="4" height="8" rx="1"/><rect x="10" y="7" width="4" height="13" rx="1"/><rect x="16" y="3" width="4" height="17" rx="1"/>',
+      statistics:'<path d="M2 19c3 0 3-14 10-14s7 14 10 14"/><path d="M2 19h20"/>',
+      'scikit-learn':'<circle cx="6" cy="16" r="1.5"/><circle cx="10" cy="11" r="1.5"/><circle cx="15" cy="14" r="1.5"/><circle cx="18" cy="6" r="1.5"/><path d="M3.5 19 20.5 4.5"/>',
+      cognos:'<path d="M4 17a8 8 0 1 1 16 0"/><path d="m12 17 4-6"/><circle cx="12" cy="17" r="1"/>',
+      airflow:'<circle cx="5" cy="12" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="19" cy="18" r="2"/><path d="M7 12h3c2.5 0 2.5-6 7-6M10 12c2.5 0 2.5 6 7 6"/>',
+      snowflake:'<path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7"/><path d="m9.5 4 2.5 2 2.5-2M9.5 20l2.5-2 2.5 2"/>',
+      databricks:'<path d="m12 3 9 4.5-9 4.5-9-4.5z"/><path d="m3 12 9 4.5 9-4.5"/><path d="m3 16.5 9 4.5 9-4.5"/>',
+      langchain:'<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>',
+      rag:'<path d="M4 5a2 2 0 0 1 2-2h8v13H6a2 2 0 0 0-2 2z"/><path d="M4 18a2 2 0 0 0 2 2h4"/><circle cx="17" cy="15" r="3"/><path d="m19.3 17.3 2 2"/>',
+      'tool use':'<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>',
+      pinecone:'<path d="m12 2-4.5 6H10l-4 6h3.5L7 20h10l-2.5-6H18l-4-6h2.5z"/><path d="M12 20v2"/>'};
+    const CODE='<path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/>';
     const ARR='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+    const tile=k=>{const key=String(k).toLowerCase(),f=ICONS[key];
+      return`<li class="sk-tile">${f?`<img class="${ICLS[f]||''}" src="assets/icons/tech/${f}.svg" alt="" width="32" height="32" loading="lazy">`:`<span class="ti">${svg(GL[key]||CODE,30)}</span>`}<span>${E(k)}</span></li>`};
     const get=f=>fetch('assets/data/'+f).then(r=>r.ok?r.json():null).catch(()=>null);
     Promise.all([get('skills.json'),get('projects.json')]).then(([S,PJ])=>{
       if(!S||!S.fields||!S.fields.length){stage.classList.remove('sk-live');return}
       const projects=(PJ&&PJ.projects)||[];
       if(S.lead)document.getElementById('skLead').textContent=S.lead;
-      /* a ?focus= link (or an earlier one this visit) makes that field the main focus and puts it first */
+      /* a ?focus= link (or an earlier one this visit) makes that field the lead card */
       let want='';try{want=new URLSearchParams(location.search).get('focus')||sessionStorage.getItem('asq_focus')||''}catch(e){}
       const fields=S.fields.slice();
       const wi=fields.findIndex(f=>f.slug===want);if(wi>0)fields.unshift(fields.splice(wi,1)[0]);
       root.innerHTML='<div class="sk-grid">'+fields.map((f,i)=>{
-        const n=projects.filter(p=>p.focus===f.slug).length;
-        return`<article class="sk-card${i===0?' is-lead':''}"><div class="sk-top"><span class="sk-ic">${svg(FI[f.slug]||FI.analytics)}</span><span class="sk-tags">${i===0?'<span class="sk-tag lead">Main focus</span>':''}${f.learning?'<span class="sk-tag">Still learning</span>':''}</span></div>
-          <h3>${E(f.title)}</h3><p class="sk-line">${E(f.line)}</p>
-          <ul class="sk-chips" aria-label="${E(f.title)} skills">${(f.skills||[]).map(k=>{const ic=ICONS[String(k).toLowerCase()];return`<li class="sk-chip">${ic?`<img class="${ICLS[ic]||''}" src="assets/icons/tech/${ic}.svg" alt="" width="16" height="16" loading="lazy">`:''}${E(k)}</li>`}).join('')}</ul>
-          ${n?`<a class="sk-go" href="projects.html?focus=${encodeURIComponent(f.slug)}">${n} project${n>1?'s':''} ${ARR}</a>`:''}</article>`}).join('')+'</div>';
+        const n=projects.filter(p=>p.focus===f.slug).length,sk=f.skills||[],cols=i===0?4:(sk.length<=6?3:4);
+        return`<article class="sk-card${i===0?' is-lead':''}" data-f="${E(f.slug)}" style="--i:${i};--cols:${cols};--mc:3">
+          <div class="sk-info"><div class="sk-top"><span class="sk-ic">${svg(FI[f.slug]||FI.analytics,24)}</span>${i===0?'<span class="pill lead">Main focus</span>':''}${f.learning?'<span class="pill">Still learning</span>':''}<span class="sk-n" aria-hidden="true">${String(i+1).padStart(2,'0')}</span></div>
+            <h3>${E(f.title)}</h3><p class="sk-line">${E(f.line)}</p></div>
+          <ul class="sk-tiles" aria-label="${E(f.title)} skills">${sk.map(tile).join('')}</ul>
+          ${n?`<a class="btn sk-go" href="projects.html?focus=${encodeURIComponent(f.slug)}">${n} project${n>1?'s':''} ${ARR}</a>`:''}</article>`}).join('')+'</div>';
       stage.classList.add('sk-live');
       if(reduce||!('IntersectionObserver' in window))stage.classList.add('is-in');
-      else{const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){stage.classList.add('is-in');io.disconnect()}},{threshold:.12});io.observe(stage)}
+      else{const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){stage.classList.add('is-in');io.disconnect()}},{threshold:.1});io.observe(stage)}
     });
   })();
 
