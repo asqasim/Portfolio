@@ -24,7 +24,6 @@
   "license": "MIT",
   "links": {
     "github": "https://github.com/asqasim/rooftop-detection",
-    "website": "https://geo-viewer.example.com",
     "docker": "https://hub.docker.com/r/asqasim/geo-viewer"
   },
   "content": [

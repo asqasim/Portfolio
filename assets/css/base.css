@@ -12,3 +12,12 @@ svg{flex:none}
 :root[data-theme="light"]{--head:oklch(.145 0 0)}
 .grad{display:inline-block;padding-inline:.25rem;padding-bottom:.25rem;font-style:italic;background:linear-gradient(288deg,rgb(255,128,0),rgb(255,0,204) 53.2394%,rgb(0,68,255));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:gradient-x 6s ease infinite}
 @keyframes gradient-x{0%,100%{background-position:0 center}50%{background-position:100% center}}
+
+/* custom cursors, same as index.html: default.cur and pointer.cur exist in assets/cursors/; the rest use the browser's own cursor */
+:root{--cur-default:url('../cursors/default.cur') 4 4,auto;--cur-pointer:url('../cursors/pointer.cur') 8 4,pointer;--cur-text:text;--cur-wait:wait;--cur-progress:progress;--cur-not-allowed:not-allowed;--cur-help:help;--cur-grab:grab;--cur-grabbing:grabbing}
+html{cursor:var(--cur-default)}
+p,h1,h2,h3,h4,h5,h6,blockquote,figcaption,dt,dd,time,pre,code,small{cursor:var(--cur-text)}
+a,button,summary,select,label[for],[role="button"],[role="tab"]{cursor:var(--cur-pointer)}
+input,textarea,[contenteditable="true"]{cursor:var(--cur-text)}
+button:disabled,[aria-disabled="true"]{cursor:var(--cur-not-allowed)}
+:is(a,button,summary,select,label[for],[role="button"],[role="tab"]) *{cursor:inherit}

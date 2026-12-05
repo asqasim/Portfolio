@@ -318,7 +318,7 @@
     fit(main);
     if ($('#tn')) $('#tn').addEventListener('click', async e => { e.target.disabled = true; try { const x = await api('test-notify', null, { method: 'POST', body: {} }); toast(x.ok ? 'Test email sent. Check your inbox (and spam).' : 'Failed: ' + x.error) } catch (err) { toast(err.message) } e.target.disabled = false });
     $('#ig').addEventListener('click', () => { try { ignored ? localStorage.removeItem('asq_ignore') : localStorage.setItem('asq_ignore', '1') } catch (e) { } views.system() });
-    $('#pb').addEventListener('click', async () => { const v = $('#pv').value.trim(); if (!v || !confirm('Delete all data for this visitor? This cannot be undone.')) return; try { const r = await api('purge', null, { method: 'POST', body: { vid: v } }); toast(`Deleted ${r.deleted.events} events, ${r.deleted.chats} chats, ${r.deleted.sessions} visits`) } catch (e) { toast(e.message) } });
+    $('#pb').addEventListener('click', async () => { const v = $('#pv').value.trim(); if (!v || !confirm('Delete all data for this visitor? This cannot be undone.')) return; try { const r = await api('purge', null, { method: 'POST', body: { vid: v } }); toast(`Deleted ${r.deleted.events} events, ${r.deleted.chats} chats, ${r.deleted.sessions} visits, ${r.deleted.messages} contact messages`) } catch (e) { toast(e.message) } });
   };
 
   /* ---------- router ---------- */

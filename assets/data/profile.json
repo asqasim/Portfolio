@@ -41,5 +41,33 @@
       "pgvector",
       "Pinecone"
     ]
-  }
+  },
+  "experience": [
+    {
+      "date": "2026 — Present",
+      "role": "Freelance Agentic AI Engineer",
+      "org": "Independent",
+      "text": "Designing tool-calling agents and RAG systems for early-stage startups — from prompt architecture to production deployment on GCP."
+    },
+    {
+      "date": "2025 — 2026",
+      "role": "Data Engineering Intern",
+      "org": "NorthBridge Analytics",
+      "text": "Built and maintained Spark-based ETL pipelines processing 200GB+ daily; cut runtime 35% through partitioning and caching."
+    }
+  ],
+  "education": [
+    {
+      "date": "2023 — Present",
+      "role": "BS Data Science",
+      "org": "PUCIT, Lahore",
+      "text": "Coursework in machine learning, distributed systems, and statistical inference. Teaching assistant for Data Structures."
+    },
+    {
+      "date": "2022",
+      "role": "Started Programming",
+      "org": "Self-taught",
+      "text": "First scripts in Python, first Kaggle notebook, first all-nighter spent debugging a segfault."
+    }
+  ]
 }

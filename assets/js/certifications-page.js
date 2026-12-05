@@ -15,7 +15,7 @@
   const card = c => {
     const pdf = c.pdf ? file(PDF, c.pdf) : '';
     const img = c.image ? file(c.isBadge ? BADGE : IMG, c.image) : '';
-    const thumbInner = `<span class="cc-fallback"><small>${esc(c.issuer)}</small><b>${esc(c.title)}</b></span>${img ? `<img src="${esc(img)}" alt="" loading="lazy" onload="this.parentNode.classList.add('has-img')" onerror="this.remove()">` : ''}`;
+    const thumbInner = `<span class="cc-fallback"><small>${esc(c.issuer)}</small><b>${esc(c.title)}</b></span>${img ? `<img src="${esc(img)}" alt="" loading="lazy" data-ld="has-img" data-fb="remove">` : ''}`;
     const thumb = pdf
       ? `<a class="cc-thumb" href="${esc(pdf)}" target="_blank" rel="noopener noreferrer" aria-label="Open ${esc(c.title)} PDF" tabindex="-1">${thumbInner}</a>`
       : `<div class="cc-thumb">${thumbInner}</div>`;

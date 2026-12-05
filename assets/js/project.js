@@ -40,7 +40,7 @@
   /* tech-stack icons: local files in assets/icons/tech (devicon). Names without a file simply show as text. */
   const TECH = { python: 'python', pytorch: 'pytorch', tensorflow: 'tensorflow', pandas: 'pandas', numpy: 'numpy', jupyter: 'jupyter', opencv: 'opencv', 'c++': 'cplusplus', fastapi: 'fastapi', bash: 'bash', linux: 'linux', ubuntu: 'ubuntu', git: 'git', gcp: 'googlecloud', 'google cloud': 'googlecloud', docker: 'docker', kubernetes: 'kubernetes', spark: 'spark', 'apache spark': 'spark', postgresql: 'postgresql', postgres: 'postgresql' };
   const INV = new Set(['pandas', 'numpy', 'bash', 'linux']), LIFT = new Set(['cplusplus', 'kubernetes', 'postgresql']);
-  const techIcon = n => { const f = TECH[String(n).toLowerCase().trim()]; return f ? `<img class="${INV.has(f) ? 'ic-inv' : LIFT.has(f) ? 'ic-lift' : ''}" src="assets/icons/tech/${f}.svg" alt="" width="14" height="14" onerror="this.remove()">` : '' };
+  const techIcon = n => { const f = TECH[String(n).toLowerCase().trim()]; return f ? `<img class="${INV.has(f) ? 'ic-inv' : LIFT.has(f) ? 'ic-lift' : ''}" src="assets/icons/tech/${f}.svg" alt="" width="14" height="14" data-fb="remove">` : '' };
 
   /* ---------- tiny markdown: **bold**, `code`, [text](link), "- " and "1. " lists ---------- */
   const inline = s => esc(s).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
@@ -83,7 +83,7 @@
     features: b => `<div class="feat">${b.items.map(i => `<div><b>${esc(i.title)}</b><span>${inline(i.text)}</span></div>`).join('')}</div>`,
     code: b => { const c = codeText(b.code).replace(/^\n|\n\s*$/g, ''); return `<div class="code"><header><span>${esc(b.file || b.lang || '')}</span><button type="button" data-copy>Copy</button></header><pre><code>${highlight(c, b.lang)}</code></pre></div>` },
     table: b => `<div class="tw"><div class="ts"><table><thead><tr>${b.headers.map(h => `<th><span>${esc(h)}</span></th>`).join('')}</tr></thead><tbody>${b.rows.map(r => `<tr>${r.map(c => `<td>${inline(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>`,
-    image: b => b.src ? media(`<img src="${esc(imgSrc(b.src))}" alt="${esc(b.alt || '')}" loading="lazy" onerror="pdImgErr(this)">`, b.caption, b.ratio) : '',
+    image: b => b.src ? media(`<img src="${esc(imgSrc(b.src))}" alt="${esc(b.alt || '')}" loading="lazy" data-fb="pd">`, b.caption, b.ratio) : '',
     split: b => {
       const t = `<div class="prose">${b.title ? `<h3>${esc(b.title)}</h3>` : ''}${md(text(b.md || ''))}</div>`;
       return b.image && b.image.src ? `<div class="split${b.side === 'left' ? ' rev' : ''}">${t}<div class="sp-i">${BLOCKS.image({ ...b.image, ratio: b.image.ratio })}</div></div>` : t;
@@ -103,7 +103,7 @@
   function relThumb(p) {
     const t = typeof p.thumb === 'string' ? { light: p.thumb, dark: p.thumb } : (p.thumb || {});
     const L = thumbSrc(t.light || t.dark), D = thumbSrc(t.dark || t.light); if (!L) return '';
-    const im = (s, c) => `<img${c ? ` class="${c}"` : ''} src="${esc(s)}" alt="" loading="lazy" onerror="this.remove()">`;
+    const im = (s, c) => `<img${c ? ` class="${c}"` : ''} src="${esc(s)}" alt="" loading="lazy" data-fb="remove">`;
     return L === D ? im(L, '') : im(L, 't-light') + im(D, 't-dark');
   }
   const pid = p => p.id || slug(p.name);
@@ -137,7 +137,7 @@
     document.title = `${p.title} | Qasim`;
     const md2 = $('meta[name=description]'); if (md2) md2.setAttribute('content', p.summary || '');
     return `<header class="pd-banner" style="--h:${hash(p.id) % 360}">
-        ${p.banner ? `<img class="pd-bimg" src="${esc(imgSrc(p.banner))}" alt="" onerror="this.remove()">` : ''}
+        ${p.banner ? `<img class="pd-bimg" src="${esc(imgSrc(p.banner))}" alt="" data-fb="remove">` : ''}
         <div class="pd-top pd-w"><a class="pd-glass pd-home" href="index.html" aria-label="Home" title="Home">${svg('<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>', 22)}</a>
           <a class="pd-glass pd-back" href="projects.html">${svg('<path d="m12 19-7-7 7-7M19 12H5"/>', 16)}<span>All projects</span></a></div>
         <div class="pd-ttl pd-w"><h1>${esc(p.title)}</h1><p>${esc(p.tagline || p.summary)}</p></div>

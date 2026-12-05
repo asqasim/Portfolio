@@ -97,7 +97,7 @@ import { normalizeData, buildVisitor, emptyVisitor, hasActivity, route, suggest,
 
   /* ---------- tiny markdown: **bold**, `code`, [text](link), "- " lists ---------- */
   const link = (l, u) => u[0] === '#' ? `<a href="${ROOT}index.html${u}">${l}</a>`
-    : /^(project|about|projects|certifications|privacy)\.html(\?|#|$)/.test(u) ? `<a href="${ROOT}${u}">${l}</a>` : `<a href="${u}" target="_blank" rel="noopener noreferrer">${l}</a>`;
+    : /^(project|about|projects|certifications|privacy)\.html(\?|#|$)/.test(u) ? `<a href="${ROOT}${u}">${l}</a>` : /^(https?:\/\/|mailto:)/i.test(u) ? `<a href="${u}" target="_blank" rel="noopener noreferrer">${l}</a>` : l;   /* any other scheme (javascript:, data:...) is shown as plain text */
   const inline = t => t.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, l, u) => link(l, u));
   function md(t) {
     let h = '', ul = false;
@@ -145,7 +145,7 @@ import { normalizeData, buildVisitor, emptyVisitor, hasActivity, route, suggest,
       </span></article>`;
   }
   const skillsCard = groups => `<div class="uc uc-skills"><div class="uc-h">${IC.tool}<b>Toolbox</b></div>${groups.map(g => { const a = (D.profile.skills || {})[g]; if (!a) return ''; return `<div class="uc-grp"><small>${esc(g)}</small><span class="uc-chips">${a.map(s => { const f = ICONS[String(s).toLowerCase()]; return `<i>${f ? `<img class="${ICLS[f] || ''}" src="assets/icons/tech/${f}.svg" alt="" width="14" height="14" loading="lazy">` : ''}${esc(s)}</i>` }).join('')}</span></div>` }).join('')}</div>`;
-  const profileCard = () => { const P = D.profile; return `<div class="uc uc-prof"><span class="uc-av"><span>${esc((P.name || 'Q').slice(0, 1))}</span><img src="assets/images/profile/me.png" alt="" width="64" height="64" loading="lazy" decoding="async"></span>
+  const profileCard = () => { const P = D.profile; return `<div class="uc uc-prof"><span class="uc-av"><span>${esc((P.name || 'Q').slice(0, 1))}</span><img src="assets/images/profile/me.webp" alt="" width="64" height="64" loading="lazy" decoding="async"></span>
     <div class="uc-pb"><b class="uc-title">${esc(P.name)}</b><span class="uc-role">${esc(P.role)}</span><span class="uc-loc">${IC.pin}${esc(P.location)}${P.remote ? ' · remote' : ''}</span></div>
     ${P.bio ? `<p class="uc-bio">${esc(P.bio)}</p>` : ''}<div class="uc-btns">${btn('projects.html', 'See projects', true)}${P.resume ? btn(ROOT + P.resume, 'Resume', false, true) : ''}</div></div>` };
   const contactCard = () => { const P = D.profile; return `<div class="uc uc-ct"><div class="uc-row"><span class="uc-ic">${IC.mail}</span><span class="uc-rt"><small>Email</small><b>${esc(P.email)}</b></span><button class="uc-copy" type="button" data-copy="${esc(P.email)}">${IC.copy}<span>Copy</span></button></div>

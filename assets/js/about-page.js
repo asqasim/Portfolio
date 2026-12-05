@@ -33,7 +33,7 @@
         ${(A.intro.body || []).map(t => `<p class="ab-p">${esc(t)}</p>`).join('')}
         <div class="ab-cta">${btn('index.html#contact', 'Get in touch', true)}${P.resume ? btn(P.resume, 'Resume', false, true) : ''}${btn('ai.html', 'Ask ASQ Ai')}</div>
       </div>
-      <figure class="ab-portrait"><span class="ab-ph">${esc((P.name || 'Q').slice(0, 1))}</span><img src="assets/images/profile/me.png" alt="Portrait of ${esc(P.name)}" width="480" height="480" decoding="async"><figcaption>${PIN}${esc(P.location)}</figcaption></figure>
+      <figure class="ab-portrait"><span class="ab-ph">${esc((P.name || 'Q').slice(0, 1))}</span><img src="assets/images/profile/me.webp" alt="Portrait of ${esc(P.name)}" width="480" height="480" decoding="async"><figcaption>${PIN}${esc(P.location)}</figcaption></figure>
     </header>
     <dl class="ab-facts rv">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`;
 

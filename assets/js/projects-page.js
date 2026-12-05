@@ -22,7 +22,7 @@
     const t = typeof p.thumb === 'string' ? { light: p.thumb, dark: p.thumb } : (p.thumb || {});
     const L = file(t.light || t.dark), D = file(t.dark || t.light);
     if (!L) return '';
-    const im = (src, c) => `<img${c ? ` class="${c}"` : ''} src="${esc(src)}" alt="" loading="lazy" onerror="thumbErr(this)">`;
+    const im = (src, c) => `<img${c ? ` class="${c}"` : ''} src="${esc(src)}" alt="" loading="lazy" data-fb="thumb">`;
     return L === D ? im(L, '') : im(L, 't-light') + im(D, 't-dark');
   }
   /* every project opens its own page: project.html?id=<id> (the GitHub / website links live on that page) */

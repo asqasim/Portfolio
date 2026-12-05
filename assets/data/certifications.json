@@ -5,19 +5,29 @@
       "title": "Data Visualization and Dashboards with Excel and Cognos",
       "issuer": "IBM",
       "category": "Data Analytics",
-      "date": "",
-      "id": "",
-      "url": "https://www.credly.com/users/asqasim",
+      "date": "2025-08",
+      "id": "MS293ZQMLNT1",
+      "url": "https://coursera.org/verify/MS293ZQMLNT1",
       "image": "data-visualization-and-dashboards-with-excel-and-cognos.jpg",
       "pdf": "data-visualization-and-dashboards-with-excel-and-cognos.pdf"
     },
     {
-      "title": "Data Analytics",
+      "title": "Data Analysis with Python: From Raw Data to Insights",
+      "issuer": "IBM",
+      "category": "Data Analytics",
+      "date": "2025-12",
+      "id": "FQZITVKZE5WJ",
+      "url": "https://coursera.org/verify/FQZITVKZE5WJ",
+      "image": "data-analysis-with-python.jpg",
+      "pdf": "data-analysis-with-python.pdf"
+    },
+    {
+      "title": "Data Analytics and Business Intelligence",
       "issuer": "DigiSkills",
       "category": "Data Analytics",
-      "date": "",
-      "id": "",
-      "url": "https://www.credly.com/users/asqasim",
+      "date": "2025-12",
+      "id": "ZHW5F8YMK",
+      "url": "https://digiskills.pk/verify",
       "image": "data-analytics-digiskills.jpg",
       "pdf": "data-analytics-digiskills.pdf"
     },
@@ -32,28 +42,34 @@
       "pdf": "data-analysis-bootcamp-master-data-science-skills.pdf"
     },
     {
-      "title": "Machine Learning Specialty",
-      "issuer": "Amazon Web Services",
-      "category": "AI & Machine Learning",
-      "date": "2026-02",
-      "id": "Credential ID: AWS-MLS-000000",
-      "url": "https://www.credly.com/users/asqasim"
-    },
-    {
-      "title": "Data Engineer Associate",
-      "issuer": "Databricks",
-      "category": "Cloud & Data Engineering",
+      "title": "Tools for Data Science",
+      "issuer": "IBM",
+      "category": "Data Science",
       "date": "2025-11",
-      "id": "Credential ID: DBX-DEA-000000",
-      "url": "https://www.credly.com/users/asqasim"
+      "id": "1B9I12MWWXRV",
+      "url": "https://coursera.org/verify/1B9I12MWWXRV",
+      "image": "tools-for-data-science.jpg",
+      "pdf": "tools-for-data-science.pdf"
     },
     {
-      "title": "SnowPro Core Certification",
-      "issuer": "Snowflake",
-      "category": "Cloud & Data Engineering",
+      "title": "What is Data Science?",
+      "issuer": "IBM",
+      "category": "Data Science",
       "date": "2025-08",
-      "id": "Credential ID: SNOW-CORE-000000",
-      "url": "https://www.credly.com/users/asqasim"
+      "id": "2C3AP8RV3V0Y",
+      "url": "https://coursera.org/verify/2C3AP8RV3V0Y",
+      "image": "what-is-data-science.jpg",
+      "pdf": "what-is-data-science.pdf"
+    },
+    {
+      "title": "Freelancing",
+      "issuer": "DigiSkills",
+      "category": "Freelancing",
+      "date": "2025-12",
+      "id": "4RWXM6GMK",
+      "url": "https://digiskills.pk/verify",
+      "image": "freelancing-digiskills.jpg",
+      "pdf": "freelancing-digiskills.pdf"
     }
   ],
   "badges": [
@@ -85,7 +101,7 @@
       "title": "Python project for Data Science",
       "issuer": "IBM",
       "category": "Data Science",
-      "date": "2024-12",
+      "date": "2025-11",
       "url": "https://www.credly.com/users/asqasim",
       "image": "python-project-for-data-science.png"
     },
@@ -93,8 +109,8 @@
       "title": "Data Science Orientation",
       "issuer": "IBM",
       "category": "Data Science",
-      "date": "2024-10",
-      "url": "https://www.credly.com/users/asqasim",
+      "date": "2025-08",
+      "url": "https://www.credly.com/badges/be439ca7-5d10-4b6d-af88-2270c94457ca",
       "image": "data-science-orientation.png"
     },
     {
@@ -102,7 +118,7 @@
       "issuer": "Google",
       "category": "AI & Machine Learning",
       "date": "2024-08",
-      "url": "https://me.developers.google.com/u/asqasim",
+      "url": "https://developers.google.com/profile/u/asqasim",
       "image": "ai-explorer.svg"
     },
     {
@@ -110,7 +126,7 @@
       "issuer": "Google",
       "category": "AI & Machine Learning",
       "date": "2024-06",
-      "url": "https://me.developers.google.com/u/asqasim",
+      "url": "https://developers.google.com/profile/u/asqasim",
       "image": "code-whisperer.svg"
     },
     {
@@ -118,7 +134,7 @@
       "issuer": "Google",
       "category": "Cloud & Data Engineering",
       "date": "2024-04",
-      "url": "https://me.developers.google.com/u/asqasim",
+      "url": "https://developers.google.com/profile/u/asqasim",
       "image": "google-cloud-innovator.svg"
     },
     {
@@ -126,7 +142,7 @@
       "issuer": "Google",
       "category": "Community",
       "date": "2024-02",
-      "url": "https://me.developers.google.com/u/asqasim",
+      "url": "https://developers.google.com/profile/u/asqasim",
       "image": "google-developer-group-member.svg"
     }
   ]

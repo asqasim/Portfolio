@@ -7,21 +7,44 @@
   const flag = new URLSearchParams(location.search).get('asq_ignore');
   if (flag === '1') LS.set('asq_ignore', '1'); else if (flag === '0') LS.del('asq_ignore');
   const dnt = navigator.doNotTrack === '1' || window.doNotTrack === '1' || navigator.globalPrivacyControl === true;
-  const off = dnt || LS.get('asq_ignore') === '1';
+  /* Visitors whose time zone is in Europe (this includes the UK) are asked before anything is stored or counted;
+     everyone else is counted unless they opt out. Declining, Do Not Track and Global Privacy Control all mean: no ID, no events. */
+  const tz = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || '' } catch (e) { return '' } })();
+  const needsConsent = /^(Europe|Arctic)\/|^Atlantic\/(Azores|Madeira|Canary|Faroe|Reykjavik)$/.test(tz);
+  const consent = LS.get('asq_consent');
+  const optedOut = dnt || LS.get('asq_ignore') === '1';
+  const off = optedOut || (needsConsent && consent !== '1');
 
   const rid = () => Array.from(crypto.getRandomValues(new Uint8Array(12)), b => b.toString(16).padStart(2, '0')).join('');
-  let vid = LS.get('asq_vid'); if (!/^[a-f0-9]{24}$/.test(vid || '')) { vid = rid(); LS.set('asq_vid', vid) }
-  let sid; const IDLE = 30 * 60e3;
+  let vid = null, sid;
+  if (!off) { vid = LS.get('asq_vid'); if (!/^[a-f0-9]{24}$/.test(vid || '')) { vid = rid(); LS.set('asq_vid', vid) } } const IDLE = 30 * 60e3;
   const session = () => {                                           // a visit ends after 30 idle minutes
     let s = null; try { s = JSON.parse(LS.get('asq_sid')) } catch (e) { }
     const now = Date.now();
     if (!s || !/^[a-f0-9]{24}$/.test(s.id || '') || now - s.t > IDLE) s = { id: rid(), t: now };
     s.t = now; LS.set('asq_sid', JSON.stringify(s)); sid = s.id;
   };
-  session();
+  if (!off) session();
 
   const api = { off, vid, get sid() { return sid }, ctx: () => (off ? { ignore: true } : { vid, sid, page: pagePath(), ignore: false }), event: () => { }, trail: () => [] };
   window.asqTrack = api;
+
+  /* the one-time question for visitors in Europe */
+  if (needsConsent && consent === null && !optedOut) {
+    const ask = () => {
+      const st = document.createElement('style');
+      st.textContent = '.asq-consent{position:fixed;z-index:2147483000;left:12px;right:12px;bottom:12px;max-width:34rem;margin-inline:auto;display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:14px 16px;border-radius:14px;border:1px solid var(--border,#d4d4d4);background:var(--card,#fff);color:var(--fg,#0a0a0a);font:14px/1.45 var(--font,system-ui,sans-serif);box-shadow:0 10px 30px rgba(0,0,0,.25)}.asq-consent p{margin:0;flex:1 1 16rem}.asq-consent a{color:inherit;text-decoration:underline}.asq-consent div{display:flex;gap:8px}.asq-consent button{font:inherit;font-weight:500;padding:8px 14px;border-radius:9px;border:1px solid var(--border,#d4d4d4);background:transparent;color:inherit;cursor:pointer}.asq-consent button[data-v="1"]{background:var(--fg,#0a0a0a);color:var(--bg,#fff);border-color:transparent}';
+      const box = document.createElement('div');
+      box.className = 'asq-consent'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Visit counting');
+      box.innerHTML = '<p>May I count your visit anonymously? It uses a random ID stored in this browser, with no ads and no third parties. <a href="/privacy">Details</a></p><div><button type="button" data-v="0">No thanks</button><button type="button" data-v="1">Allow</button></div>';
+      box.addEventListener('click', e => {
+        const b = e.target.closest('button'); if (!b) return;
+        LS.set('asq_consent', b.dataset.v); box.remove(); st.remove();   // "Allow" takes effect from the next page you open
+      });
+      document.head.appendChild(st); document.body.appendChild(box);
+    };
+    if (document.readyState === 'loading') addEventListener('DOMContentLoaded', ask); else ask();
+  }
   if (off) return;
 
   /* ---------- helpers ---------- */

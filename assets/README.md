@@ -6,13 +6,16 @@ Everything the site loads lives here. Nothing else is needed at the site root ex
 assets/
 ├─ favicons/        browser tab + home-screen icons (placeholder set, replace when ready)
 ├─ cursors/         custom mouse cursors (see cursors/README.txt)
-├─ docs/            resume.pdf
+├─ css/ js/ data/   styles, scripts and the JSON that fills the pages (profile, projects, certifications, about)
+├─ fonts/           self-hosted fonts + their licences (no Google Fonts requests)
+├─ docs/            resume.pdf, certificates/ (PDFs)
 ├─ icons/
 │  └─ tech/         Toolbox logos (SVG, devicon, MIT licence included)
 └─ images/
-   ├─ profile/      me.png
+   ├─ profile/      me.webp
+   ├─ og-card.jpg   1200x630 picture for link previews (LinkedIn, WhatsApp...)
    ├─ backgrounds/  hero.jpg, footer.jpg
-   ├─ projects/     project screenshots (p1.png, p2.png, p3.png, then one per project)
+   ├─ projects/     project screenshots (p1.webp, p2.webp, p3.webp are stand-ins, then one per project). Thumbnails must live here: the security policy blocks images loaded from other websites
    ├─ certificates/ certificate images (featured certs)
    └─ badges/       Credly / vendor badge images
 ```
