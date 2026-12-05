@@ -1,15 +1,15 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "me",                    // becomes https://qasim.<your-subdomain>.workers.dev (change it if you like; lowercase letters, digits, dashes)
+  "name": "me",                    // becomes https://me.<your-subdomain>.workers.dev (change it if you like; lowercase letters, digits, dashes)
   "main": "worker/index.js",
   "compatibility_date": "2026-01-01",
 
   // Your static site (everything in this folder except what .assetsignore lists) is served free and unlimited.
-  // Only /api/* runs the Worker.
+  // Only /api/* (plus /robots.txt and /sitemap.xml, which are built from the visitor's own address) runs the Worker.
   "assets": {
     "directory": ".",
     "binding": "ASSETS",
-    "run_worker_first": ["/api/*"],
+    "run_worker_first": ["/api/*", "/robots.txt", "/sitemap.xml"],
     "not_found_handling": "404-page"
   },
 
@@ -21,7 +21,7 @@
     { "binding": "DB", "database_name": "portfolio-limits", "database_id": "7ce8d980-7b26-40c6-a871-80167a5eb666" }
   ],
 
-  // Free request logs in the dashboard (Workers & Pages > qasim > Logs).
+  // Free request logs in the dashboard (Workers & Pages > me > Logs).
   "observability": { "enabled": true },
 
   "vars": {

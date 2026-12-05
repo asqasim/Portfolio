@@ -25,7 +25,11 @@ export function ipKey(ip) {
 }
 const hex = buf => [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
 export const sha256hex = async s => hex(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)));
-export const hashKey = async (env, ip) => (await sha256hex(`${env.IP_SALT || 'portfolio'}|${ipKey(ip)}`)).slice(0, 32);
+export const hashKey = async (env, ip) => {
+  /* No salt would make the stored IP hashes guessable (there are only ~4 billion IPv4 addresses), so refuse to run without one. */
+  if (!env.IP_SALT) throw new Error('IP_SALT secret is not set: run "node tools/setup-secrets.mjs" (or add IP_SALT to .dev.vars for local work)');
+  return (await sha256hex(`${env.IP_SALT}|${ipKey(ip)}`)).slice(0, 32);
+};
 export const rid = (bytes = 16) => hex(crypto.getRandomValues(new Uint8Array(bytes)));
 export const b64url = bytes => btoa(String.fromCharCode(...bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 

@@ -102,6 +102,6 @@ In JavaScript: `window.asqTrack && asqTrack.event('custom-type-not-allowed', ...
 
 ## Privacy and retention
 - Stored: everything in the tables above, including contact-form messages. **Not stored:** IP addresses (only a salted one-way hash, used for rate limits and abuse control), anything typed into the AI box except what's sent as a chat.
-- Do Not Track and Global Privacy Control are honoured (nothing is stored, including chats). `/privacy` explains this to visitors; the AI chat shows "Chats are saved for review."
-- Deletion: nightly job removes rows older than `RETENTION_DAYS` (90). Admin > System can delete one visitor's data on request.
-- This is a technical summary, not legal advice. If you expect many visitors from the EU/UK, read up on consent rules for analytics and consider adding a consent banner.
+- Do Not Track and Global Privacy Control are honoured (nothing is stored, including chats). Visitors whose browser time zone is in Europe (this includes the UK) are asked first: until they press Allow, no ID is stored and nothing is sent (`asq_consent` in local storage holds the answer). `/privacy` explains this to visitors; the AI chat shows "Chats are saved for review."
+- Deletion: nightly job removes rows older than `RETENTION_DAYS` (90). Admin > System can delete one visitor's data on request (events, chats, visits and any contact messages linked to that visitor ID).
+- This is a technical summary, not legal advice. The consent notice is a time-zone based approximation, not a guarantee. Fonts are self-hosted, so no visitor data goes to Google Fonts.

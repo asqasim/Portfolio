@@ -6,7 +6,8 @@
 <title>Privacy | Qasim</title>
 <meta name="description" content="What this portfolio records about visits and AI chats, and how to opt out.">
 <link rel="icon" href="assets/favicons/favicon.svg" type="image/svg+xml">
-<script>try{document.documentElement.dataset.theme=localStorage.getItem('pf-theme')||'light'}catch(e){document.documentElement.dataset.theme='light'}</script>
+<script src="assets/js/theme-boot.js"></script>
+<link rel="stylesheet" href="assets/css/fonts.css">
 <link rel="stylesheet" href="assets/css/base.css">
 <style>
 .pv{max-width:42rem;margin:0 auto;padding:4rem 20px 5rem;line-height:1.7}
@@ -22,31 +23,42 @@
 <main class="pv">
   <p class="m"><a href="index.html">← Back to the portfolio</a></p>
   <h1>Privacy</h1>
-  <p class="m">Short version: I count visits to learn which parts of this site are useful. I don’t sell or share any of it, and there are no ads or third-party trackers.</p>
+  <p class="m">Short version: I count visits to learn which parts of this site are useful. I don’t sell or share any of it, and there are no ads or third-party trackers. Last updated December 2026.</p>
+
+  <h2>Who is responsible</h2>
+  <p>Ahmad Sohaib Qasim, Lahore, Pakistan. For anything about your data, use the contact form on the <a href="index.html#contact">home page</a>.</p>
 
   <h2>What is recorded</h2>
   <ul>
     <li><strong>Visits:</strong> pages opened, buttons and links clicked, sections viewed, searches typed into the site’s own search boxes, time on page and how fast pages loaded.</li>
-    <li><strong>About your device:</strong> approximate location (country and city, worked out from your IP address by Cloudflare), browser, operating system, screen size, language and time zone.</li>
+    <li><strong>About your device and network:</strong> approximate location (country, region and city, plus coordinates rounded to roughly 1 km, all worked out from your IP address by Cloudflare), the name and number of your internet provider, browser, operating system, screen size, language and time zone.</li>
     <li><strong>Where you came from:</strong> the link or website that sent you here (for example LinkedIn or GitHub).</li>
-    <li><strong>AI chats:</strong> every message you send to ASQ Ai and its reply, so I can see what people ask and improve the answers. Please don’t type personal or sensitive information into the chat. To tailor its answers, ASQ Ai also receives a short list of what you looked at during this visit (for example the projects you opened and what you searched for on this site). That list is kept only in your browser and is sent along with a chat message; it is not saved with the chat. You can switch it off on the chat page (“Turn off”).</li>
+    <li><strong>AI chats:</strong> every message you send to ASQ Ai and its reply, so I can see what people ask and improve the answers. Please don’t type personal or sensitive information into the chat. The messages are processed by Cloudflare Workers AI. To tailor its answers, ASQ Ai also receives a short list of what you looked at during this visit (for example the projects you opened and what you searched for on this site). That list is kept only in your browser and is sent along with a chat message; it is not saved with the chat. You can switch it off on the chat page (“Turn off”).</li>
     <li><strong>An anonymous ID</strong> stored in your browser (local storage) so repeat visits can be recognised. It is random and not linked to your name.</li>
   </ul>
+
   <h2>What is not recorded</h2>
-  <p>Your IP address is not stored in the analytics. A one-way, salted hash of it is used only to enforce the daily AI message limit and to block abuse. Messages sent through the contact form (your name, email address and message) are stored in my private database and emailed to me so I can reply; I keep them for up to a year, and they are not part of the analytics.</p>
+  <p>Your IP address is not stored in the analytics. A one-way, salted hash of it is used only to enforce the daily AI message limit and to block abuse.</p>
+
+  <h2>Contact form</h2>
+  <p>If you use the contact form, your name, email address and message are stored in my private database and forwarded to my Gmail inbox through a Google Apps Script, so I can reply. I keep them for up to a year. They are not part of the analytics.</p>
+
+  <h2>Your choice</h2>
+  <ul>
+    <li><strong>In Europe (including the UK)</strong> nothing is recorded, and no ID is stored, until you press “Allow” on the notice. “No thanks” keeps it off.</li>
+    <li><strong>Elsewhere</strong> visits are counted unless you opt out. Turning on <strong>Do Not Track</strong> or <strong>Global Privacy Control</strong> in your browser switches everything off, including the recording of AI chats.</li>
+    <li>You can also switch <strong>Analytics</strong> off in the <strong>More</strong> menu on the home page (it applies from the next page you open), or clear this site’s storage in your browser to reset your anonymous ID and your choice.</li>
+  </ul>
+  <p>The basis for counting visits is your consent (where you are asked) and otherwise my legitimate interest in knowing how the site is used. The basis for replying to a contact message is that you asked me to.</p>
 
   <h2>How long</h2>
-  <p>Analytics and chats are deleted automatically after 90 days. I may keep an anonymised export of the numbers for long-term analysis.</p>
+  <p>Analytics and chats are deleted automatically after 90 days. Contact messages are deleted after a year. I may keep an anonymised export of the numbers for long-term analysis.</p>
 
-  <h2>Opting out</h2>
-  <ul>
-    <li>Turn on <strong>Do Not Track</strong> or <strong>Global Privacy Control</strong> in your browser and nothing is recorded, including AI chats.</li>
-    <li>Or switch <strong>Analytics</strong> off in the <strong>More</strong> menu on the home page (it applies from the next page you open).</li>
-    <li>Or clear this site’s storage in your browser to reset your anonymous ID.</li>
-  </ul>
   <h2>Your data</h2>
-  <p>To see or delete what was recorded about you, send me your anonymous ID (open your browser’s developer tools, Application, Local Storage, key <code>asq_vid</code>) using the contact form on the home page.</p>
-  <p class="m">Hosting and the AI model run on Cloudflare.</p>
+  <p>To see or delete what was recorded about you, including any contact messages you sent, send me your anonymous ID (open your browser’s developer tools, Application, Local Storage, key <code>asq_vid</code>) using the contact form on the home page. If you are in the EU or UK you also have the right to complain to your local data protection authority.</p>
+
+  <h2>Other companies involved</h2>
+  <p>Hosting, the database and the AI model run on Cloudflare. Contact messages pass through Google (Gmail). The fonts are hosted on this site, so nothing is fetched from Google Fonts. If a project page embeds a YouTube video, YouTube (Google) receives your IP address when you play it; I use the privacy-enhanced <code>youtube-nocookie.com</code> address for that.</p>
 </main>
 </body>
 </html>

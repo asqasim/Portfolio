@@ -35,5 +35,7 @@ desktop.ini
 !.vscode/extensions.json
 *.swp
 
-# ---- Planned ----
+# ---- GitHub Actions ----
+# .github/ is kept out of git on purpose until you add the Actions secrets (see DEPLOY.md).
+# Delete the next line when you want the auto-deploy workflow committed.
 .github/*

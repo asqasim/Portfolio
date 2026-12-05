@@ -1,10 +1,10 @@
 /* /api/admin/*: login (admin key + authenticator code) and read-only analytics endpoints for admin.html. */
-import { num, day, json, empty, SEC, sameOrigin, hashKey, geo, sha256hex, rid, b64url, timingSafeEq, secLog, consume, peek, clip } from './lib.js';
+import { num, day, json, sameOrigin, hashKey, geo, sha256hex, b64url, timingSafeEq, secLog, consume, peek, clip } from './lib.js';
 import { verifyTotp } from './totp.js';
 import { notifyWebhook, sendNotification } from './contact.js';
 import { modelList } from './chat.js';
 
-const COOKIE = '__Host-asq_admin', SESSION_MS = 12 * 3600e3, WINDOW_MS = 15 * 60e3, MAX_FAILS_IP = 5, MAX_FAILS_ALL = 30;
+const COOKIE = '__Host-asq_admin', SESSION_MS = 12 * 3600e3, WINDOW_MS = 15 * 60e3, MAX_FAILS_IP = 5, MAX_FAILS_ALL = 200;   // 200 overall is only a safety valve: a low overall limit would let anyone lock you out of your own panel
 const DAY = 864e5;
 
 /* D1 wrapper that adds up "rows read", so the admin panel can never use up the free daily read allowance the chat also needs. */
@@ -210,8 +210,8 @@ async function system(q, env) {
 async function purge(q, request, env) {
   let b; try { b = await request.json() } catch { return json({ error: 'bad_request' }, 400) }
   if (!/^[a-f0-9]{16,32}$/.test(b.vid || '')) return json({ error: 'bad_request', message: 'Enter a full visitor ID.' }, 400);
-  const r = await env.DB.batch(['events', 'chats', 'sessions'].map(t => env.DB.prepare(`DELETE FROM ${t} WHERE vid = ?1`).bind(b.vid)));
-  const counts = { events: r[0].meta.changes, chats: r[1].meta.changes, sessions: r[2].meta.changes };
+  const r = await env.DB.batch(['events', 'chats', 'sessions', 'messages'].map(t => env.DB.prepare(`DELETE FROM ${t} WHERE vid = ?1`).bind(b.vid)));
+  const counts = { events: r[0].meta.changes, chats: r[1].meta.changes, sessions: r[2].meta.changes, messages: r[3].meta.changes };
   await secLog(env, request, 'admin_purge', `vid ${b.vid.slice(0, 8)}…: ${JSON.stringify(counts)}`, null, true);
   return { ok: true, deleted: counts };
 }

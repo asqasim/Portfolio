@@ -121,3 +121,9 @@ Known limits: pages still allow inline scripts (the site uses them); IP limits a
 - **Chat says "Offline":** you opened the files locally. Use the deployed URL, or `wrangler dev`.
 - **No visits show up:** you may have "Ignore this browser" on, or Do Not Track enabled (both stop tracking by design). Try a private window with `?asq_ignore=0`.
 - **Page looks stale after deploy:** hard refresh (Ctrl+Shift+R).
+
+## Hardening checklist (recommended)
+- Cloudflare dashboard > Security > WAF > Rate limiting rules: add one for `/api/admin/login` (for example 10 requests per 10 minutes per IP) and one for `/api/chat` and `/api/contact`. The Worker has its own limits, but a rule in front of it stops abuse before the Worker runs.
+- Keep `.env` and `.dev.vars` out of zips and chats. If one ever leaves your machine, roll that Cloudflare API token.
+- `IP_SALT` is now required: the Worker refuses to hash IP addresses without it (run `node tools/setup-secrets.mjs`).
+- Link previews use `assets/images/og-card.jpg` with a relative address. If LinkedIn or WhatsApp does not show it, change the `og:image` / `twitter:image` addresses in `index.html` to your full `https://your-domain/assets/images/og-card.jpg`.

@@ -25,3 +25,17 @@ exports/
 *.sqlite
 *.sqlite3
 *.db
+LICENSE
+NOTICE*
+*.bak
+*.old
+*.orig
+*.tmp
+*.log
+*.sh
+*.sublime-*
+backup*/
+notes*
+todo*
+.DS_Store
+Thumbs.db

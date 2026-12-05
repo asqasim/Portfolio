@@ -4,20 +4,22 @@
    /api/track   visitor analytics events (track.js)
    /api/contact contact form: saved in your database + emailed through your Apps Script (contact.js)
    /api/admin/* private analytics panel API (admin.js)
+   /robots.txt, /sitemap.xml built from the visitor's own address (seo.js)
    everything else is the static site, served by Cloudflare's asset layer. */
-import { json, num, secLog } from './lib.js';
+import { json, num } from './lib.js';
 import { chat, quota } from './chat.js';
 import { handleTrack } from './track.js';
 import { handleContact } from './contact.js';
 import { handleAdmin } from './admin.js';
-
-export { ipKey } from './lib.js';
+import { handleSeo } from './seo.js';
 
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     try {
       switch (url.pathname) {
+        case '/robots.txt':
+        case '/sitemap.xml': return await handleSeo(request, env, url);
         case '/api/chat': return request.method === 'POST' ? await chat(request, env, ctx, url) : json({ error: 'method_not_allowed' }, 405, { Allow: 'POST' });
         case '/api/quota': return request.method === 'GET' ? await quota(request, env) : json({ error: 'method_not_allowed' }, 405, { Allow: 'GET' });
         case '/api/track': return await handleTrack(request, env, url);
