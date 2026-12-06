@@ -394,18 +394,14 @@ html[data-theme-wave] .grad,html[data-theme-wave] .xt-tab{animation-play-state:p
 #tk.tk-stage{overflow:visible;border:0;border-radius:0;background:none}
 .sk{padding:0}
 .sk-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:48px}
-.sk-card{--ac:255,128,0;--art:var(--bgd);--bgop:.5;--glyph:color-mix(in srgb,var(--fg) 86%,transparent);position:relative;isolation:isolate;color:var(--fg);display:flex;flex-direction:column;gap:38px;padding:56px 48px 34px;border:1px solid var(--border);border-radius:22px;background:var(--card);box-shadow:var(--card-sh);transition:border-color .3s,transform .5s var(--ease),opacity .7s var(--ease)}
-:root[data-theme="light"] .sk-card{color-scheme:dark;--fg:#fafafa;--muted:#a3a3a3;--head:#fafafa;--border:#262626;--card:#101010;--card-sh:inset 0 1px 0 rgba(255,255,255,.05)}   /* the cards look the same in light and dark mode */
+.sk-card{--ac:255,128,0;--glyph:color-mix(in srgb,var(--fg) 86%,transparent);position:relative;isolation:isolate;color:var(--fg);display:flex;flex-direction:column;gap:38px;padding:56px 48px 34px;border:1px solid var(--border);border-radius:22px;background:var(--card);box-shadow:var(--card-sh);transition:border-color .3s,transform .5s var(--ease),opacity .7s var(--ease)}
 .sk-card[data-f="data-engineering"],.sk-card[data-f="agentic-ai"]{--ac:190,193,202}   /* neutral grey: no blue or pink */
-.sk-card[data-bg="1"]{--bgd:url(assets/images/skills/bg1-dark.webp)}
-.sk-card[data-bg="2"]{--bgd:url(assets/images/skills/bg2-dark.webp)}
-.sk-card[data-bg="3"]{--bgd:url(assets/images/skills/bg3-dark.webp)}
-/* artwork sits behind everything, strongest on the right and faded out under the text on the left. Colour is kept for the pills and bullet markers only. */
-.sk-card::before{content:"";position:absolute;inset:0;z-index:-2;border-radius:inherit;clip-path:inset(0 round 22px);background:var(--art) 70% 50%/cover no-repeat;opacity:var(--bgop);-webkit-mask-image:linear-gradient(100deg,transparent 22%,#000 72%);mask-image:linear-gradient(100deg,transparent 22%,#000 72%)}
+:root[data-theme="light"] .sk-card[data-f="data-engineering"],:root[data-theme="light"] .sk-card[data-f="agentic-ai"]{--ac:104,108,122}
+:root[data-theme="light"] .sk-card[data-f="data-engineering"] .sk-flag.main,:root[data-theme="light"] .sk-card[data-f="agentic-ai"] .sk-flag.main{color:#fff}
 .sk-card>*{position:relative}
 /* pills: on the top-left border, a little in from the corner */
 .sk-card>.sk-flags{position:absolute;top:0;left:34px;z-index:3;display:flex;gap:8px;transform:translateY(-50%)}
-.sk-flag{display:inline-flex;align-items:center;gap:8px;height:28px;padding:0 13px;border:1px solid rgba(var(--ac),.6);border-radius:999px;background:color-mix(in srgb,rgb(var(--ac)) 16%,#0f0f11);font-size:12px;font-weight:500;letter-spacing:.01em;white-space:nowrap;color:color-mix(in srgb,rgb(var(--ac)) 62%,var(--fg))}
+.sk-flag{display:inline-flex;align-items:center;gap:8px;height:28px;padding:0 13px;border:1px solid rgba(var(--ac),.6);border-radius:999px;background:color-mix(in srgb,rgb(var(--ac)) 16%,var(--bg));font-size:12px;font-weight:500;letter-spacing:.01em;white-space:nowrap;color:color-mix(in srgb,rgb(var(--ac)) 62%,var(--fg))}
 .sk-flag.main{background:rgb(var(--ac));border-color:rgb(var(--ac));color:#0a0a0a}
 .sk-flag .dots{display:inline-flex;gap:3px}
 .sk-flag .dots i{width:5px;height:5px;border-radius:50%;background:rgba(var(--ac),.3)}
@@ -432,8 +428,8 @@ html[data-theme-wave] .grad,html[data-theme-wave] .xt-tab{animation-play-state:p
 .sk-chip{display:inline-flex;align-items:center;gap:9px;font-size:.875rem;font-weight:500;line-height:1;white-space:nowrap}
 .sk-chip img{display:block;width:21px;height:21px;object-fit:contain}
 .sk-chip.wide img{width:36px}
-.sk-chip img.inv{filter:invert(1)}   /* black logos (LangChain, Pinecone, IBM) turn white on the dark cards */
-.sk-chip img.lift{filter:brightness(2.3) saturate(.85)}
+:root:not([data-theme="light"]) .sk-chip img.inv{filter:invert(1)}   /* black logos (LangChain, Pinecone, IBM) turn white on the dark theme */
+:root:not([data-theme="light"]) .sk-chip img.lift{filter:brightness(2.3) saturate(.85)}
 /* reveal: the cards fade up, then their tiles and tools follow one by one */
 .tk-stage.sk-live:not(.is-in) .sk-card{opacity:0;transform:translateY(18px)}
 .tk-stage.sk-live:not(.is-in) .sk-t,.tk-stage.sk-live:not(.is-in) .sk-chip{opacity:0}
@@ -445,12 +441,10 @@ html[data-theme-wave] .grad,html[data-theme-wave] .xt-tab{animation-play-state:p
   .sk-card{gap:32px;padding:54px 30px 28px}
   .sk-head{grid-template-columns:minmax(0,1fr);gap:20px}
   .sk-pts{padding-top:0}
-  .sk-card::before{-webkit-mask-image:linear-gradient(180deg,transparent 12%,#000 85%);mask-image:linear-gradient(180deg,transparent 12%,#000 85%);opacity:calc(var(--bgop)*.9)}
-}
+  }
 @media (max-width:640px){
   .sk-card{padding:50px 20px 24px;border-radius:18px;gap:28px}
-  .sk-card::before{clip-path:inset(0 round 18px)}
-  .sk-card>.sk-flags{left:20px}
+    .sk-card>.sk-flags{left:20px}
   /* two rows of three */
   .sk-cap{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
   .sk-t{gap:11px}

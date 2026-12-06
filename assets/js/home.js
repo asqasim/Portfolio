@@ -292,7 +292,6 @@ themeBtn.addEventListener('click',()=>switchTheme(themeBtn));
     /* logos that are black or very dark are lightened on the dark theme (see .inv / .lift in the CSS) */
     const FIX={langchain:'inv',pinecone:'inv',cognos:'inv',pandas:'lift'};
     const LV={advanced:3,intermediate:2,learning:1};
-    const BG={analytics:1,'data-engineering':2,'agentic-ai':3};
     const ARR='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
     const slug=s=>String(s||'').toLowerCase().replace(/[^a-z0-9-]/g,'');
     const tile=(t,k)=>`<li class="sk-t" style="--ic:url(assets/icons/skills/${slug(t.icon)}.svg);--k:${k}"><i class="sk-gl" aria-hidden="true"></i><span>${E(t.label)}</span></li>`;
@@ -314,7 +313,7 @@ themeBtn.addEventListener('click',()=>switchTheme(themeBtn));
         const tools=(f.skills||[]).filter(s=>!have.has(String(s).toLowerCase()));
         const lv=String(f.level||(f.learning?'learning':'')).toLowerCase(),pts=f.bullets||[];
         const flags=(i===0&&f.slug!=='analytics'?'<span class="sk-flag main">Main focus</span>':'')+(LV[lv]?`<span class="sk-flag"><span class="dots" aria-hidden="true">${[1,2,3].map(x=>`<i${x<=LV[lv]?' class="on"':''}></i>`).join('')}</span>${lv[0].toUpperCase()+lv.slice(1)}</span>`:'');
-        return`<article class="sk-card${i===0?' is-lead':''}" data-f="${E(f.slug)}" data-bg="${BG[f.slug]||(i%3)+1}" style="--i:${i}">
+        return`<article class="sk-card${i===0?' is-lead':''}" data-f="${E(f.slug)}" style="--i:${i}">
           ${flags?`<div class="sk-flags">${flags}</div>`:''}
           <div class="sk-head">
             <div class="sk-info"><h3>${E(f.title)}</h3><p class="sk-line">${E(f.line)}</p>
