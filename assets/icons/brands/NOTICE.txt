@@ -1,8 +1,8 @@
 Brand logos used on the Toolbox section (assets/icons/brands).
 
-Python, pandas, NumPy, PostgreSQL, Apache Airflow, Apache Spark, Snowflake, Databricks, Docker,
+Python, pandas, NumPy, PostgreSQL, Apache Airflow, Snowflake, Databricks, Docker,
 Kubernetes, Google Cloud, LangChain, Pinecone, IBM and Microsoft Power BI come from the SVG Logos
-collection (https://svgl.app / Iconify "logos"); scikit-learn comes from Devicon (MIT);
+collection (https://svgl.app / Iconify "logos"); scikit-learn and Apache Spark come from Devicon (MIT);
 the SQL and Excel marks come from vscode-icons (MIT), all via the Iconify JSON packages on npm.
 
 All names and logos are trademarks of their respective owners. They are shown only to say which

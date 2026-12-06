@@ -289,12 +289,15 @@ themeBtn.addEventListener('click',()=>switchTheme(themeBtn));
     const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
     /* skill name (lower case) -> logo file in assets/icons/brands */
     const BR={sql:'sql',excel:'excel','power bi':'power-bi',python:'python',pandas:'pandas',numpy:'numpy','scikit-learn':'scikit-learn',cognos:'cognos',postgresql:'postgresql',pgvector:'postgresql',airflow:'airflow',spark:'spark',snowflake:'snowflake',databricks:'databricks',docker:'docker',kubernetes:'kubernetes',gcp:'gcp',langchain:'langchain',pinecone:'pinecone'};
+    /* logos that are black or very dark are lightened on the dark theme (see .inv / .lift in the CSS) */
+    const FIX={langchain:'inv',pinecone:'inv',cognos:'inv',pandas:'lift'};
+    const LV={advanced:3,intermediate:2,learning:1};
     const BG={analytics:1,'data-engineering':2,'agentic-ai':3};
     const ARR='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
     const slug=s=>String(s||'').toLowerCase().replace(/[^a-z0-9-]/g,'');
     const tile=(t,k)=>`<li class="sk-t" style="--ic:url(assets/icons/skills/${slug(t.icon)}.svg);--k:${k}"><i class="sk-gl" aria-hidden="true"></i><span>${E(t.label)}</span></li>`;
     const chip=(name,k)=>{const f=BR[String(name).toLowerCase()];
-      return`<li class="sk-chip${f?'':' nologo'}${f==='cognos'?' wide':''}" style="--k:${k}">${f?`<span class="lg"><img src="assets/icons/brands/${f}.svg" alt="" width="18" height="18" loading="lazy" decoding="async"></span>`:''}${E(name)}</li>`};
+      return`<li class="sk-chip${f==='cognos'?' wide':''}" style="--k:${k}">${f?`<img class="${FIX[f]||''}" src="assets/icons/brands/${f}.svg" alt="" width="21" height="21" loading="lazy" decoding="async">`:''}${E(name)}</li>`};
     const get=f=>fetch('assets/data/'+f).then(r=>r.ok?r.json():null).catch(()=>null);
     Promise.all([get('skills.json'),get('projects.json')]).then(([S,PJ])=>{
       if(!S||!S.fields||!S.fields.length){stage.classList.remove('sk-live');return}
@@ -309,14 +312,18 @@ themeBtn.addEventListener('click',()=>switchTheme(themeBtn));
         const have=new Set(tiles.map(t=>String(t.label).toLowerCase()));
         /* skills that already have a tile (Statistics, RAG...) are not repeated as chips */
         const tools=(f.skills||[]).filter(s=>!have.has(String(s).toLowerCase()));
+        const lv=String(f.level||(f.learning?'learning':'')).toLowerCase(),pts=f.bullets||[];
+        const flags=(i===0?'<span class="sk-flag main">Main focus</span>':'')+(LV[lv]?`<span class="sk-flag"><span class="dots" aria-hidden="true">${[1,2,3].map(x=>`<i${x<=LV[lv]?' class="on"':''}></i>`).join('')}</span>${lv[0].toUpperCase()+lv.slice(1)}</span>`:'');
         return`<article class="sk-card${i===0?' is-lead':''}" data-f="${E(f.slug)}" data-bg="${BG[f.slug]||(i%3)+1}" style="--i:${i}">
-          <div class="sk-info"><div class="sk-top"><span class="sk-n" aria-hidden="true">${String(i+1).padStart(2,'0')}</span>${i===0?'<span class="pill lead">Main focus</span>':''}${f.learning?'<span class="pill">Still learning</span>':''}</div>
-            <h3>${E(f.title)}</h3><p class="sk-line">${E(f.line)}</p>
-            ${n?`<a class="btn sk-go" href="projects.html?focus=${encodeURIComponent(f.slug)}">${n} project${n>1?'s':''} ${ARR}</a>`:''}</div>
-          <div class="sk-side">
-            ${tiles.length?`<p class="sk-h">What I do</p><ul class="sk-cap" aria-label="${E(f.title)}: what I do">${tiles.map(tile).join('')}</ul>`:''}
-            ${tools.length?`<p class="sk-h">Tools</p><ul class="sk-tools" aria-label="${E(f.title)}: tools">${tools.map(chip).join('')}</ul>`:''}
-          </div></article>`}).join('')+'</div>';
+          ${flags?`<div class="sk-flags">${flags}</div>`:''}
+          <div class="sk-head">
+            <div class="sk-info"><h3>${E(f.title)}</h3><p class="sk-line">${E(f.line)}</p>
+              ${n?`<a class="sk-go" href="projects.html?focus=${encodeURIComponent(f.slug)}">View ${n} project${n>1?'s':''} ${ARR}</a>`:''}</div>
+            ${pts.length?`<ul class="sk-pts">${pts.map(p=>`<li>${E(p)}</li>`).join('')}</ul>`:''}
+          </div>
+          ${tiles.length?`<ul class="sk-cap" aria-label="${E(f.title)}: what I do">${tiles.map(tile).join('')}</ul>`:''}
+          ${tools.length?`<div class="sk-toolbar"><p class="sk-div">Tools</p><ul class="sk-tools" aria-label="${E(f.title)}: tools">${tools.map(chip).join('')}</ul></div>`:''}
+        </article>`}).join('')+'</div>';
       stage.classList.add('sk-live');
       if(reduce||!('IntersectionObserver' in window))stage.classList.add('is-in');
       else{const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){stage.classList.add('is-in');io.disconnect()}},{threshold:.1});io.observe(stage)}

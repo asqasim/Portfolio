@@ -1,5 +1,5 @@
 {
-  "_note": "Content for the Toolbox on the home page: one card per field. 'skills' is the full list (the AI assistant reads it). Skills that have a logo in assets/icons/brands show as small logo chips; the 'tiles' row is the straight row of square icons (label + an icon name from assets/icons/skills, e.g. \"report\" = report.svg). 'slug' matches a focus in projects.json (it sets the project count and link). Set 'learning': true on a field you are still learning. The first card is the main focus; a ?focus= link makes that field the main focus instead.",
+  "_note": "Content for the Toolbox on the home page: one card per field. 'skills' is the full list (the AI assistant reads it). 'level' is the pill on the card corner: advanced, intermediate or learning. 'bullets' are the short points beside the title. 'tiles' is the straight row of square icons (label + an icon name from assets/icons/skills, e.g. \"report\" = report.svg). Skills that have a logo in assets/icons/brands show in the Tools row at the bottom of the card. 'slug' matches a focus in projects.json (it sets the project count and link). The first card is the main focus; a ?focus= link makes that field the main focus instead.",
   "lead": "Three areas I work in, and the tools I use in each.",
   "fields": [
     {
@@ -41,6 +41,13 @@
           "label": "Statistics",
           "icon": "calculator"
         }
+      ],
+      "level": "advanced",
+      "bullets": [
+        "Clean and shape raw data into analysis-ready tables with SQL and Python",
+        "Build Power BI and Excel dashboards that answer one clear question",
+        "Explain trends and statistics in plain language for non-technical readers",
+        "Check the numbers before they reach a decision"
       ]
     },
     {
@@ -82,6 +89,13 @@
           "label": "Reliability",
           "icon": "availability"
         }
+      ],
+      "level": "intermediate",
+      "bullets": [
+        "Design ETL and ELT pipelines that run on a schedule and recover on their own",
+        "Model data in warehouses such as PostgreSQL and Snowflake",
+        "Package and ship jobs with Docker and Kubernetes",
+        "Monitor data quality so broken data is caught early"
       ]
     },
     {
@@ -121,6 +135,12 @@
           "label": "Tuning",
           "icon": "optimization"
         }
+      ],
+      "level": "learning",
+      "bullets": [
+        "Build agents that call tools and read documents to finish real tasks",
+        "Ground answers in sources with retrieval (RAG) and a vector store",
+        "Evaluate outputs and tune prompts before anything ships"
       ]
     }
   ]

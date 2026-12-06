@@ -386,75 +386,80 @@ html[data-theme-wave] .grad,html[data-theme-wave] .xt-tab{animation-play-state:p
 /* toolbox: one moving row per category on an isometric-floor background */
 .tk-stage{--ck-bg:#17171a;--ck-bg-h:#1d1d20;--ck-bd:rgba(255,255,255,.1);--ck-sh:inset 0 1px 0 rgba(255,255,255,.05);position:relative;overflow:hidden;border:1px solid var(--border);border-radius:20px;background:var(--card);color:var(--fg)}
 :root[data-theme="light"] .tk-stage{--ck-bg:#f7f7f8;--ck-bg-h:#fff;--ck-bd:rgba(10,10,10,.09);--ck-sh:inset 0 1px 0 rgba(255,255,255,.6)}
-/* ---- toolbox: three full-width cards. Left: field, summary, project link. Right: a straight row of square skill tiles (your own icons) and compact brand-logo chips ---- */
+/* ---- toolbox: three full-width cards. Title + points on top, one centred row of square skill tiles, tools along the bottom. Level pills sit on the top-left border ---- */
 #tech-stack.tb-sec{max-width:70rem}
 #tech-stack .tb-title{margin-bottom:14px}
-#tech-stack .sec-more{margin-bottom:14px}
+#tech-stack .sec-more{margin-bottom:34px}
 .sk-lead{max-width:36rem;margin:0 auto 26px;text-align:center;font-size:1.0625rem;line-height:1.6;color:var(--muted)}
 #tk.tk-stage{overflow:visible;border:0;border-radius:0;background:none}
 .sk{padding:0}
-.sk-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
-.sk-card{--ac:255,128,0;--bg:var(--bgd);--bgop:.5;--glyph:color-mix(in srgb,var(--fg) 84%,rgb(var(--ac)));position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px 52px;align-items:stretch;padding:36px;border:1px solid var(--border);border-radius:20px;background:var(--card);box-shadow:var(--card-sh);transition:border-color .3s,transform .5s var(--ease),opacity .7s var(--ease)}
-:root[data-theme="light"] .sk-card{--bg:var(--bgl);--bgop:.8}
+.sk-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:48px}
+.sk-card{--ac:255,128,0;--art:var(--bgd);--bgop:.5;--glyph:color-mix(in srgb,rgb(var(--ac)) 82%,var(--fg));position:relative;isolation:isolate;display:flex;flex-direction:column;gap:38px;padding:56px 48px 34px;border:1px solid color-mix(in srgb,rgb(var(--ac)) 34%,var(--border));border-radius:22px;background:var(--card);box-shadow:var(--card-sh),inset 0 2px 0 rgba(var(--ac),.7),0 34px 60px -42px rgba(var(--ac),.6);transition:border-color .3s,transform .5s var(--ease),opacity .7s var(--ease)}
+:root[data-theme="light"] .sk-card{--art:var(--bgl);--bgop:.8}
 :root[data-theme="light"] .sk-card[data-bg="3"]{--bgop:.48}
 .sk-card[data-f="data-engineering"]{--ac:59,130,246}
 .sk-card[data-f="agentic-ai"]{--ac:255,0,153}
 .sk-card[data-bg="1"]{--bgd:url(assets/images/skills/bg1-dark.webp);--bgl:url(assets/images/skills/bg1-light.webp)}
 .sk-card[data-bg="2"]{--bgd:url(assets/images/skills/bg2-dark.webp);--bgl:url(assets/images/skills/bg2-light.webp)}
 .sk-card[data-bg="3"]{--bgd:url(assets/images/skills/bg3-dark.webp);--bgl:url(assets/images/skills/bg3-light.webp)}
-/* artwork sits behind everything, strongest on the right and faded out under the text on the left */
-.sk-card::before{content:"";position:absolute;inset:0;z-index:-2;border-radius:inherit;background:var(--bg) 70% 50%/cover no-repeat;opacity:var(--bgop);-webkit-mask-image:linear-gradient(100deg,transparent 22%,#000 70%);mask-image:linear-gradient(100deg,transparent 22%,#000 70%);transform:scale(1.02);transition:opacity .6s,transform 1.4s var(--ease)}
-.sk-card::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;background:radial-gradient(70% 90% at 100% 0%,rgba(var(--ac),.12),transparent 60%),linear-gradient(135deg,var(--tint),transparent 40%)}
+/* artwork sits behind everything, strongest on the right and faded out under the text on the left; the glows carry the card's colour */
+.sk-card::before{content:"";position:absolute;inset:0;z-index:-2;border-radius:inherit;clip-path:inset(0 round 22px);background:var(--art) 70% 50%/cover no-repeat;opacity:var(--bgop);-webkit-mask-image:linear-gradient(100deg,transparent 22%,#000 72%);mask-image:linear-gradient(100deg,transparent 22%,#000 72%)}
+.sk-card::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;background:radial-gradient(60% 75% at 0% 0%,rgba(var(--ac),.2),transparent 62%),radial-gradient(55% 80% at 100% 100%,rgba(var(--ac),.15),transparent 62%)}
 .sk-card>*{position:relative}
-@media (hover:hover){.sk-card:hover{border-color:color-mix(in srgb,var(--fg) 26%,var(--border))}.sk-card:hover::before{transform:scale(1.07)}}
-.sk-n{font:500 12px/1 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.14em;color:var(--muted)}
+/* pills: on the top-left border, a little in from the corner */
+.sk-card>.sk-flags{position:absolute;top:0;left:34px;z-index:3;display:flex;gap:8px;transform:translateY(-50%)}
+.sk-flag{display:inline-flex;align-items:center;gap:8px;height:28px;padding:0 13px;border:1px solid rgba(var(--ac),.6);border-radius:999px;background:color-mix(in srgb,rgb(var(--ac)) 14%,var(--bg));font-size:12px;font-weight:500;letter-spacing:.01em;white-space:nowrap;color:color-mix(in srgb,rgb(var(--ac)) 62%,var(--fg))}
+.sk-flag.main{background:rgb(var(--ac));border-color:rgb(var(--ac));color:#0a0a0a}
+.sk-flag .dots{display:inline-flex;gap:3px}
+.sk-flag .dots i{width:5px;height:5px;border-radius:50%;background:rgba(var(--ac),.3)}
+.sk-flag .dots i.on{background:rgb(var(--ac))}
+/* title, summary and points */
+.sk-head{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:26px 60px;align-items:start}
 .sk-info{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
-.sk-top{display:flex;align-items:center;flex-wrap:wrap;gap:10px 12px;margin-bottom:6px}
-.sk-top .pill{max-width:none}
-.sk-top .pill.lead{border-color:rgba(var(--ac),.5);background:rgba(var(--ac),.12);color:var(--fg)}
-.sk-card h3{margin:0;font-family:"Instrument Serif","Instrument Serif Fallback",Georgia,serif;font-size:clamp(2.1rem,3.6vw,2.75rem);line-height:1.04;font-weight:400;color:var(--head)}
-.sk-card.is-lead h3{font-size:clamp(2.3rem,4vw,3.1rem)}
-.sk-line{margin:0;max-width:26rem;font-size:1rem;line-height:1.65;color:var(--muted)}
-.sk-go{margin-top:auto;align-self:flex-start}
+.sk-card h3{margin:0;font-family:"Instrument Serif","Instrument Serif Fallback",Georgia,serif;font-size:clamp(2.4rem,4.2vw,3.3rem);line-height:1.02;font-weight:400;color:var(--head)}
+.sk-line{margin:0;max-width:27rem;font-size:1.0625rem;line-height:1.65;color:var(--muted)}
+.sk-go{display:inline-flex;align-items:center;gap:6px;margin-top:4px;font-size:.9rem;font-weight:500;color:color-mix(in srgb,rgb(var(--ac)) 72%,var(--fg));text-decoration:underline;text-decoration-color:rgba(var(--ac),.4);text-underline-offset:.28em;text-decoration-thickness:1px}
 .sk-go svg{transition:transform .3s var(--ease)}.sk-go:hover svg{transform:translateX(3px)}
-.sk-side{display:flex;flex-direction:column;gap:12px;min-width:0}
-.sk-h{margin:0;font:500 11px/1 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
-.sk-side .sk-h+.sk-tools{margin-top:0}
-.sk-tools{margin-bottom:0}
-.sk-side>.sk-cap+.sk-h{margin-top:10px}
-/* the straight row of square tiles */
-.sk-cap{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:0;padding:0;list-style:none}
-.sk-t{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;aspect-ratio:1/1.06;padding:8px 4px 10px;border:1px solid var(--border);border-radius:12px;background:color-mix(in srgb,var(--fg) 4.5%,transparent);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);text-align:center;font-size:.6875rem;font-weight:500;line-height:1.2;letter-spacing:.01em;color:var(--muted);transition:transform .4s var(--ease),border-color .25s,background-color .25s,color .25s,box-shadow .3s}
-.sk-gl{display:block;width:46%;aspect-ratio:1;background:var(--glyph);-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat;transition:transform .45s var(--ease),background-color .25s}
-@media (hover:hover){.sk-t:hover{transform:translateY(-3px);border-color:rgba(var(--ac),.55);background:rgba(var(--ac),.09);color:var(--fg);box-shadow:0 16px 26px -18px rgba(var(--ac),.8)}.sk-t:hover .sk-gl{background:rgb(var(--ac));transform:scale(1.1)}}
-/* compact brand chips: real logos, no big boxes */
-.sk-tools{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
-.sk-chip{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 13px 0 6px;border:1px solid var(--border);border-radius:10px;background:color-mix(in srgb,var(--fg) 3.5%,transparent);font-size:.8125rem;font-weight:500;line-height:1;white-space:nowrap;transition:transform .35s var(--ease),border-color .25s,background-color .25s}
-.sk-chip.nologo{padding-left:13px}
-.sk-chip .lg{display:grid;place-items:center;flex:none;width:24px;height:24px;border-radius:7px}
-.sk-chip .lg img{display:block;width:18px;height:18px;object-fit:contain}
-.sk-chip.wide .lg{width:36px}.sk-chip.wide .lg img{width:30px}
-:root:not([data-theme="light"]) .sk-chip .lg{background:#f2f3f7}   /* dark logos (pandas, LangChain...) stay visible on the dark theme */
-@media (hover:hover){.sk-chip:hover{transform:translateY(-2px);border-color:rgba(var(--ac),.5);background:rgba(var(--ac),.07)}}
-/* reveal: the cards fade up, then their tiles and chips follow one by one */
+.sk-pts{display:flex;flex-direction:column;gap:13px;margin:0;padding:6px 0 0;list-style:none}
+.sk-pts li{position:relative;padding-left:22px;font-size:.96875rem;line-height:1.55;color:color-mix(in srgb,var(--fg) 82%,transparent)}
+.sk-pts li::before{content:"";position:absolute;left:0;top:.56em;width:8px;height:8px;border-radius:2.5px;background:rgb(var(--ac));transform:rotate(45deg) scale(.82)}
+/* the straight, centred row of square tiles (no hover on purpose) */
+.sk-cap{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;width:100%;max-width:50rem;margin:0 auto;padding:0;list-style:none}
+.sk-t{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:13px;aspect-ratio:1/1.04;padding:12px 6px 14px;border:1px solid color-mix(in srgb,rgb(var(--ac)) 28%,var(--border));border-radius:14px;background:color-mix(in srgb,rgb(var(--ac)) 6%,transparent);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);text-align:center;font-size:.8125rem;font-weight:500;line-height:1.2;color:var(--fg)}
+.sk-gl{display:block;width:54%;aspect-ratio:1;background:var(--glyph);-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
+/* tools: plain logo + name, no boxes, no hover, at the very bottom */
+.sk-toolbar{display:flex;flex-direction:column;align-items:center;gap:20px;margin-top:2px}
+.sk-div{display:flex;align-items:center;gap:16px;width:100%;margin:0;font:500 11px/1 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.sk-div::before,.sk-div::after{content:"";flex:1;height:1px;background:color-mix(in srgb,rgb(var(--ac)) 32%,var(--border))}
+.sk-tools{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 30px;margin:0;padding:0 0 4px;list-style:none}
+.sk-chip{display:inline-flex;align-items:center;gap:9px;font-size:.875rem;font-weight:500;line-height:1;white-space:nowrap}
+.sk-chip img{display:block;width:21px;height:21px;object-fit:contain}
+.sk-chip.wide img{width:36px}
+:root:not([data-theme="light"]) .sk-chip img.inv{filter:invert(1)}   /* black logos (LangChain, Pinecone, IBM) turn white on the dark theme */
+:root:not([data-theme="light"]) .sk-chip img.lift{filter:brightness(2.3) saturate(.85)}
+/* reveal: the cards fade up, then their tiles and tools follow one by one */
 .tk-stage.sk-live:not(.is-in) .sk-card{opacity:0;transform:translateY(18px)}
 .tk-stage.sk-live:not(.is-in) .sk-t,.tk-stage.sk-live:not(.is-in) .sk-chip{opacity:0}
 .tk-stage.sk-live .sk-card{transition-delay:calc(var(--i,0)*110ms),calc(var(--i,0)*110ms),calc(var(--i,0)*110ms)}
 @keyframes sk-in{from{opacity:0;transform:translateY(10px)}}
 .tk-stage.is-in .sk-t,.tk-stage.is-in .sk-chip{animation:sk-in .6s var(--ease) both;animation-delay:calc(var(--i,0)*110ms + 220ms + var(--k,0)*55ms)}
 @media (max-width:900px){
-  .sk-card{grid-template-columns:minmax(0,1fr);gap:26px;padding:28px 26px}
-  .sk-card::before{-webkit-mask-image:linear-gradient(180deg,transparent 15%,#000 90%);mask-image:linear-gradient(180deg,transparent 15%,#000 90%);opacity:calc(var(--bgop)*.9)}
-  .sk-go{margin-top:4px}
+  .sk-grid{gap:44px}
+  .sk-card{gap:32px;padding:54px 30px 28px}
+  .sk-head{grid-template-columns:minmax(0,1fr);gap:20px}
+  .sk-pts{padding-top:0}
+  .sk-card::before{-webkit-mask-image:linear-gradient(180deg,transparent 12%,#000 85%);mask-image:linear-gradient(180deg,transparent 12%,#000 85%);opacity:calc(var(--bgop)*.9)}
 }
 @media (max-width:640px){
-  .sk-card{padding:24px 18px;border-radius:18px}
-  /* still one straight row: it scrolls sideways instead of shrinking the tiles */
-  .sk-cap{display:flex;overflow-x:auto;gap:8px;margin-inline:-18px;padding:2px 18px 8px;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 86%,transparent);mask-image:linear-gradient(90deg,#000 86%,transparent)}
-  .sk-cap::-webkit-scrollbar{display:none}
-  .sk-t{flex:0 0 88px;scroll-snap-align:start}
+  .sk-card{padding:50px 20px 24px;border-radius:18px;gap:28px}
+  .sk-card::before{clip-path:inset(0 round 18px)}
+  .sk-card>.sk-flags{left:20px}
+  /* two rows of three */
+  .sk-cap{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .sk-t{gap:11px}
+  .sk-tools{gap:12px 22px}
 }
-@media (prefers-reduced-motion:reduce){.sk-card,.sk-card::before,.sk-t,.sk-gl,.sk-chip{transition:none!important}.tk-stage.is-in .sk-t,.tk-stage.is-in .sk-chip{animation:none}.tk-stage.sk-live:not(.is-in) .sk-card{opacity:1;transform:none}.tk-stage.sk-live:not(.is-in) .sk-t,.tk-stage.sk-live:not(.is-in) .sk-chip{opacity:1}}
+@media (prefers-reduced-motion:reduce){.sk-card{transition:none!important}.tk-stage.is-in .sk-t,.tk-stage.is-in .sk-chip{animation:none}.tk-stage.sk-live:not(.is-in) .sk-card{opacity:1;transform:none}.tk-stage.sk-live:not(.is-in) .sk-t,.tk-stage.sk-live:not(.is-in) .sk-chip{opacity:1}}
 html,body{overflow-x:clip}   /* the full-width fade below is 100vw, which counts the scrollbar and would otherwise scroll sideways */
 /* certificates: clickable card, big viewer with a View PDF button */
 .ct-open{display:block;width:100%;padding:0;border:0;border-radius:11px;background:none;color:inherit;text-align:inherit}

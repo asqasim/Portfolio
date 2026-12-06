@@ -30,6 +30,9 @@ The files in `favicons/` are a placeholder monogram so nothing 404s. To replace 
 
 Content lives in `assets/data/skills.json`; the layout is in `index.html` and `assets/js/home.js`.
 
-- **Tiles row** (`"tiles"` in each field): `{ "label": "Reporting", "icon": "report" }`. The icon name is a file in `assets/icons/skills/` (`report.svg`). Keep it to 6 per field so the row stays straight. The icons are single-colour; CSS recolours them for light and dark mode, so any single-path SVG works.
-- **Tool chips**: every name in `"skills"` that has a logo in `assets/icons/brands/` becomes a small chip. To add a tool, drop `<name>.svg` into that folder and add one entry to the `BR` list in `home.js` (e.g. `dbt:'dbt'`). A name with no logo still shows as a text-only chip. Skills that already have a tile (Statistics, RAG...) are not repeated as chips.
-- **Card backgrounds**: `assets/images/skills/bg1-3` in `-dark` and `-light` versions (about 5-20 KB each). They are shown at reduced strength and fade out under the text. To swap one, export a 1800x600 WebP, keep the file name.
+- **Pills** on the card's top-left border: "Main focus" is always the first card; `"level"` (`advanced`, `intermediate` or `learning`) gives the second pill with 1-3 dots.
+- **Points**: `"bullets"` are the short lines beside the title. Three or four read best.
+- **Tiles row** (`"tiles"`): `{ "label": "Reporting", "icon": "report" }`. The icon name is a file in `assets/icons/skills/` (`report.svg`). Keep it to 6 per field: one straight row on desktop, two rows of three on phones. The icons are single-colour; CSS recolours them per card and theme, so any single-path SVG works.
+- **Tools** (bottom of the card): every name in `"skills"` that has a logo in `assets/icons/brands/` is listed with its logo. To add a tool, drop `<name>.svg` into that folder and add one entry to the `BR` list in `home.js` (e.g. `dbt:'dbt'`). Black logos can be turned white on dark mode through the `FIX` list in `home.js`. Skills that already have a tile (Statistics, RAG...) are not repeated.
+- **Card colours**: orange, blue and magenta come from `--ac` in the `.sk-card[data-f="..."]` rules in `index.html`.
+- **Card backgrounds**: `assets/images/skills/bg1-3` in `-dark` and `-light` versions (5-20 KB each). They are shown at reduced strength and fade out under the text. To swap one, export a 1800x600 WebP and keep the file name.
