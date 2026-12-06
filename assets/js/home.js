@@ -281,36 +281,20 @@ function switchTheme(src){
 }
 themeBtn.addEventListener('click',()=>switchTheme(themeBtn));
 
-  /* toolbox: a lead card and two more, one per field (assets/data/skills.json). The project count and link come from projects.json. */
+  /* toolbox: one full-width card per field (assets/data/skills.json). Each card has a row of square skill tiles (your icons in assets/icons/skills)
+     and small brand-logo chips (assets/icons/brands). The project count and link come from projects.json. */
   (function(){
     const stage=document.getElementById('tk'),root=document.getElementById('sk');if(!root)return;
     const E=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
     const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const svg=(p,w)=>`<svg width="${w||24}" height="${w||24}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
-    const FI={analytics:'<path d="M3 3v18h18"/><rect x="7" y="12" width="3" height="6" rx=".5"/><rect x="12" y="8" width="3" height="10" rx=".5"/><rect x="17" y="5" width="3" height="13" rx=".5"/>',
-      'data-engineering':'<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/>',
-      'agentic-ai':'<rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 8V5"/><circle cx="12" cy="4" r="1"/><path d="M9 13h.01M15 13h.01M9.5 16.5h5"/>'};
-    /* brand icons that ship with the site (assets/icons/tech) */
-    const ICONS={python:'python',pytorch:'pytorch',tensorflow:'tensorflow',pandas:'pandas',numpy:'numpy',jupyter:'jupyter',opencv:'opencv','c++':'cplusplus',fastapi:'fastapi',bash:'bash',linux:'linux',ubuntu:'ubuntu',git:'git',gcp:'googlecloud',docker:'docker',kubernetes:'kubernetes',spark:'spark',postgresql:'postgresql',pgvector:'postgresql'};
-    const ICLS={pandas:'ic-inv',numpy:'ic-inv',bash:'ic-inv',linux:'ic-inv',cplusplus:'ic-lift',kubernetes:'ic-lift',postgresql:'ic-lift'};
-    /* line icons for the rest, drawn to match (colored with the card's accent) */
-    const GL={sql:'<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6"/><path d="M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/>',
-      excel:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v16"/>',
-      'power bi':'<rect x="4" y="12" width="4" height="8" rx="1"/><rect x="10" y="7" width="4" height="13" rx="1"/><rect x="16" y="3" width="4" height="17" rx="1"/>',
-      statistics:'<path d="M2 19c3 0 3-14 10-14s7 14 10 14"/><path d="M2 19h20"/>',
-      'scikit-learn':'<circle cx="6" cy="16" r="1.5"/><circle cx="10" cy="11" r="1.5"/><circle cx="15" cy="14" r="1.5"/><circle cx="18" cy="6" r="1.5"/><path d="M3.5 19 20.5 4.5"/>',
-      cognos:'<path d="M4 17a8 8 0 1 1 16 0"/><path d="m12 17 4-6"/><circle cx="12" cy="17" r="1"/>',
-      airflow:'<circle cx="5" cy="12" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="19" cy="18" r="2"/><path d="M7 12h3c2.5 0 2.5-6 7-6M10 12c2.5 0 2.5 6 7 6"/>',
-      snowflake:'<path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7"/><path d="m9.5 4 2.5 2 2.5-2M9.5 20l2.5-2 2.5 2"/>',
-      databricks:'<path d="m12 3 9 4.5-9 4.5-9-4.5z"/><path d="m3 12 9 4.5 9-4.5"/><path d="m3 16.5 9 4.5 9-4.5"/>',
-      langchain:'<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>',
-      rag:'<path d="M4 5a2 2 0 0 1 2-2h8v13H6a2 2 0 0 0-2 2z"/><path d="M4 18a2 2 0 0 0 2 2h4"/><circle cx="17" cy="15" r="3"/><path d="m19.3 17.3 2 2"/>',
-      'tool use':'<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>',
-      pinecone:'<path d="m12 2-4.5 6H10l-4 6h3.5L7 20h10l-2.5-6H18l-4-6h2.5z"/><path d="M12 20v2"/>'};
-    const CODE='<path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/>';
+    /* skill name (lower case) -> logo file in assets/icons/brands */
+    const BR={sql:'sql',excel:'excel','power bi':'power-bi',python:'python',pandas:'pandas',numpy:'numpy','scikit-learn':'scikit-learn',cognos:'cognos',postgresql:'postgresql',pgvector:'postgresql',airflow:'airflow',spark:'spark',snowflake:'snowflake',databricks:'databricks',docker:'docker',kubernetes:'kubernetes',gcp:'gcp',langchain:'langchain',pinecone:'pinecone'};
+    const BG={analytics:1,'data-engineering':2,'agentic-ai':3};
     const ARR='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
-    const tile=k=>{const key=String(k).toLowerCase(),f=ICONS[key];
-      return`<li class="sk-tile">${f?`<img class="${ICLS[f]||''}" src="assets/icons/tech/${f}.svg" alt="" width="32" height="32" loading="lazy">`:`<span class="ti">${svg(GL[key]||CODE,30)}</span>`}<span>${E(k)}</span></li>`};
+    const slug=s=>String(s||'').toLowerCase().replace(/[^a-z0-9-]/g,'');
+    const tile=(t,k)=>`<li class="sk-t" style="--ic:url(assets/icons/skills/${slug(t.icon)}.svg);--k:${k}"><i class="sk-gl" aria-hidden="true"></i><span>${E(t.label)}</span></li>`;
+    const chip=(name,k)=>{const f=BR[String(name).toLowerCase()];
+      return`<li class="sk-chip${f?'':' nologo'}${f==='cognos'?' wide':''}" style="--k:${k}">${f?`<span class="lg"><img src="assets/icons/brands/${f}.svg" alt="" width="18" height="18" loading="lazy" decoding="async"></span>`:''}${E(name)}</li>`};
     const get=f=>fetch('assets/data/'+f).then(r=>r.ok?r.json():null).catch(()=>null);
     Promise.all([get('skills.json'),get('projects.json')]).then(([S,PJ])=>{
       if(!S||!S.fields||!S.fields.length){stage.classList.remove('sk-live');return}
@@ -321,12 +305,18 @@ themeBtn.addEventListener('click',()=>switchTheme(themeBtn));
       const fields=S.fields.slice();
       const wi=fields.findIndex(f=>f.slug===want);if(wi>0)fields.unshift(fields.splice(wi,1)[0]);
       root.innerHTML='<div class="sk-grid">'+fields.map((f,i)=>{
-        const n=projects.filter(p=>p.focus===f.slug).length,sk=f.skills||[],cols=i===0?4:(sk.length<=6?3:4);
-        return`<article class="sk-card${i===0?' is-lead':''}" data-f="${E(f.slug)}" style="--i:${i};--cols:${cols};--mc:3">
-          <div class="sk-info"><div class="sk-top"><span class="sk-ic">${svg(FI[f.slug]||FI.analytics,24)}</span>${i===0?'<span class="pill lead">Main focus</span>':''}${f.learning?'<span class="pill">Still learning</span>':''}<span class="sk-n" aria-hidden="true">${String(i+1).padStart(2,'0')}</span></div>
-            <h3>${E(f.title)}</h3><p class="sk-line">${E(f.line)}</p></div>
-          <ul class="sk-tiles" aria-label="${E(f.title)} skills">${sk.map(tile).join('')}</ul>
-          ${n?`<a class="btn sk-go" href="projects.html?focus=${encodeURIComponent(f.slug)}">${n} project${n>1?'s':''} ${ARR}</a>`:''}</article>`}).join('')+'</div>';
+        const n=projects.filter(p=>p.focus===f.slug).length,tiles=f.tiles||[];
+        const have=new Set(tiles.map(t=>String(t.label).toLowerCase()));
+        /* skills that already have a tile (Statistics, RAG...) are not repeated as chips */
+        const tools=(f.skills||[]).filter(s=>!have.has(String(s).toLowerCase()));
+        return`<article class="sk-card${i===0?' is-lead':''}" data-f="${E(f.slug)}" data-bg="${BG[f.slug]||(i%3)+1}" style="--i:${i}">
+          <div class="sk-info"><div class="sk-top"><span class="sk-n" aria-hidden="true">${String(i+1).padStart(2,'0')}</span>${i===0?'<span class="pill lead">Main focus</span>':''}${f.learning?'<span class="pill">Still learning</span>':''}</div>
+            <h3>${E(f.title)}</h3><p class="sk-line">${E(f.line)}</p>
+            ${n?`<a class="btn sk-go" href="projects.html?focus=${encodeURIComponent(f.slug)}">${n} project${n>1?'s':''} ${ARR}</a>`:''}</div>
+          <div class="sk-side">
+            ${tiles.length?`<p class="sk-h">What I do</p><ul class="sk-cap" aria-label="${E(f.title)}: what I do">${tiles.map(tile).join('')}</ul>`:''}
+            ${tools.length?`<p class="sk-h">Tools</p><ul class="sk-tools" aria-label="${E(f.title)}: tools">${tools.map(chip).join('')}</ul>`:''}
+          </div></article>`}).join('')+'</div>';
       stage.classList.add('sk-live');
       if(reduce||!('IntersectionObserver' in window))stage.classList.add('is-in');
       else{const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){stage.classList.add('is-in');io.disconnect()}},{threshold:.1});io.observe(stage)}
