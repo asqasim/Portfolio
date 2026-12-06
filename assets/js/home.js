@@ -313,7 +313,7 @@ themeBtn.addEventListener('click',()=>switchTheme(themeBtn));
         /* skills that already have a tile (Statistics, RAG...) are not repeated as chips */
         const tools=(f.skills||[]).filter(s=>!have.has(String(s).toLowerCase()));
         const lv=String(f.level||(f.learning?'learning':'')).toLowerCase(),pts=f.bullets||[];
-        const flags=(i===0?'<span class="sk-flag main">Main focus</span>':'')+(LV[lv]?`<span class="sk-flag"><span class="dots" aria-hidden="true">${[1,2,3].map(x=>`<i${x<=LV[lv]?' class="on"':''}></i>`).join('')}</span>${lv[0].toUpperCase()+lv.slice(1)}</span>`:'');
+        const flags=(i===0&&f.slug!=='analytics'?'<span class="sk-flag main">Main focus</span>':'')+(LV[lv]?`<span class="sk-flag"><span class="dots" aria-hidden="true">${[1,2,3].map(x=>`<i${x<=LV[lv]?' class="on"':''}></i>`).join('')}</span>${lv[0].toUpperCase()+lv.slice(1)}</span>`:'');
         return`<article class="sk-card${i===0?' is-lead':''}" data-f="${E(f.slug)}" data-bg="${BG[f.slug]||(i%3)+1}" style="--i:${i}">
           ${flags?`<div class="sk-flags">${flags}</div>`:''}
           <div class="sk-head">
