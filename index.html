@@ -565,6 +565,8 @@ html:has(.ct-modal[open]){overflow:hidden}
   .nav-tools{justify-self:auto}
   .burger-wrap{display:block}
   .btn-ai{display:inline-flex}
+  /* the two drop-downs open centred on the screen, so they can never be cut off at the left or right edge */
+  .more-menu.glass-pill,.nav-menu.glass-pill{position:fixed;top:auto;left:0;right:0;margin:10px auto 0;transform-origin:top center}
 }
 /* footer on phones: Based in + Local time share a row, and the copyright, theme and back-to-top buttons share one row */
 @media (max-width:900px){
